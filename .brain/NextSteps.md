@@ -1,11 +1,90 @@
 # Next Steps & Handoff (PSU Exam Preparation Reboot & Sprints)
 
-Last updated: **October 21, 2026 (travel night)** — 🚕 **Left Bareilly by private cab → IGI Delhi → 22:00 flight to Kolkata (lands ~00:30 Thu 22 Oct).** 🎫 **NSPCL admit card PRINTED — exam Sun 25 Oct, Kolkata.** **ISRO 29 Oct = KOLKATA, SHIFT 1.** ✅ **GATE 2027 SUBMITTED.** 🎯 **Grand plan written: `CAREER-MASTER-PLAN-2026-2028.md`.** Previous: **RESET 18 Oct** — IOCL NOT selected (Sec A 37.75/50, Sec B 10/50).
+Last updated: **25 Nov 2026 — see §000 first** · earlier: **October 21, 2026 (travel night)** — 🚕 **Left Bareilly by private cab → IGI Delhi → 22:00 flight to Kolkata (lands ~00:30 Thu 22 Oct).** 🎫 **NSPCL admit card PRINTED — exam Sun 25 Oct, Kolkata.** **ISRO 29 Oct = KOLKATA, SHIFT 1.** ✅ **GATE 2027 SUBMITTED.** 🎯 **Grand plan written: `CAREER-MASTER-PLAN-2026-2028.md`.** Previous: **RESET 18 Oct** — IOCL NOT selected (Sec A 37.75/50, Sec B 10/50).
 
 **🌐 Public dashboard:** https://avanish-gupta-cse.github.io/psu-prep-brain/ — the full plan, cutoffs and probability models, published 21 Oct 2026.
 
 This is the canonical resume-point file for any future login, agent, or chat system. 
 Read this file first to understand the current priority queue and the immediate day-by-day action plan.
+
+---
+
+## 🎯 §000 — THE CAMPAIGN (25 Nov 2026) — read this first
+**Decision:** all-out until a PSU offer letter OR GATE 2028 cracked. Spine = `LEARNING-PLAN-NOV26-FEB27.md` **§9**. Java = office tasks only.
+- **NSPCL (Confirmed, user-pasted):** interview was in abeyance (04 Nov); new email says **last week of Dec 2026 / first week of Jan 2027 (tentative)**, exact dates by email. "23.11.2026" on the list is stale. 2 seats (UR 1, OBC-NCL 1); you are #10 of 10; odds ~5–8% (Inferred).
+- **Focus = ERP** (post is IT/ERP; ERP also came heavily in the exam). Bank: `Notes/NSPCL/NSPCL-Interview-Bank.md`.
+| When | Action |
+|---|---|
+| **Today/tomorrow** | **ERP Step 0:** write the ERP questions you remember from the 25 Oct paper into the Interview Bank §A. Book a doctor visit for the panic attacks. |
+| **By Fri 27 Nov** | CL for Sat 5 Dec (NFL admit card attached). |
+| **5:30 daily** | Block A by weekday (Mon DBMS · Tue OS · Wed DSA · Thu CN · Fri Aptitude); Block B has 30–60 min ERP; night redo + timed 20 Qs; lights out 11:30–12:00. |
+| **29 Nov** | NFL-pattern mock. |
+| **4–5 Dec** | NFL travel and exam. |
+| **6–20 Dec** | GATE 70% + interview 30%; mocks ~10, 14, 20 Dec. |
+| **When the call letter lands** | NOC email to HO HRD with call letter attached; CL. |
+| **Check daily** | NSPCL email, careers page, TrackedJobs. |
+**Rules:** missed block = skip; minimum day = Block A; <50% hours for 2 weeks → shrink the plan; one half-day off a week.
+
+---
+
+## 🧭 §00 — LIVE STATE: 24 Nov 2026 (supersedes the 21 Oct block below where they differ)
+
+> **Written after a low point.** Avanish reports: panic attacks, no day at UCO he has liked, leave and comp-off treated unequally (a CM-suggested comp-off was allowed for others, denied to him), fear that the AGM will block his NOC. He regrets joining. **Goal unchanged: a proper PSU (5-day week, saner leave).** UCO stays the paid floor until an appointment letter is in hand.
+
+### Facts that changed since 25 Oct (self-reported 24 Nov — Confirmed by user)
+| Item | Status |
+| :--- | :--- |
+| **NSPCL Sr. Asst. Engineer (IT/ERP)** | ✅ **SHORTLISTED FOR INTERVIEW** (score 56.5/120: SK 35.5/80, GA 21/40; odds ~15–25% for 1 OBC seat, Inferred). Interview **last week of Dec or first week of Jan.** Final = 85% test + 15% interview. **NOC needed at interview** (see §00-NOC). |
+| **NFL MT (IT)** | Exam is being **RE-CONDUCTED Sat 5 Dec 2026, Bengaluru.** 5 Dec is the **1st Saturday = a bank working day** → needs a CL. |
+| **NICL AO Phase-I** | Taken (17 Nov). Result pending. Phase-II 22 Dec if cleared. |
+| **CONCOR MT/AO (MIS)** | Exam taken. Result pending. |
+| **ISRO ICRB SC (CS)** | Taken 29 Oct. Result pending. |
+| **Cabinet Sec. DFO** | ⚠️ Confirm the envelope was posted before 15 Nov (not recorded in .brain). |
+
+### 🔎 Fresh recruitment sweep — 24 Nov 2026 (**Inferred — aggregator-sourced; verify on each official portal before applying**)
+| Org / Post | Deadline | Note | Action |
+| :--- | :--- | :--- | :--- |
+| **POWERGRID Engineer Trainee (CS 21 of 319)** | reported **18 Nov — likely CLOSED** | Aggregators say it takes the **GATE 2026** score (brain assumed GATE 2027). 85% GATE + 3% GD + 12% interview. | 🔴 **Verify today on powergrid.in: closed? did I apply? Is the CS paper GATE 2026 only?** If missed, log MISSED. |
+| **BHEL Engineer Trainee IT/CS (Advt 02/2026)** | **28 Dec 2026** (window from 25 Nov) | ~10 IT/CS posts, CBE ~27 Jan 2027. A separate roundup says 415 trainee posts overall — sources disagree. | 🟢 **Verify on careers.bhel.in, then APPLY.** |
+| **StockHolding Officer Trainee (incl. IT)** | **3 Dec 2026** | | Verify, apply if CS/IT eligible. |
+| **BPSCL MT (Technical) via GATE** | **6 Dec 2026** | 18 posts. GATE-based. | Check whether CS is listed. |
+| **EXIM Bank MT** | **11 Dec 2026** | CS/IT inclusion unclear. | Check the discipline list. |
+| **SIDBI** | none confirmed | 14 contractual SO posts closed 7 Apr. Grade A 2026 not confirmed. | Watch sidbi.in weekly. |
+| **PGCIL 2027 cycle / GATE 2027** | Mar–Apr 2027 (tentative) | GATE 2027 exam 6–21 Feb 2027. | Keep the GATE 2027 plan. |
+
+### §00-NOC — the fear, and the safe route (Inferred; read the signed T&C PDF in `UCOBank/` first)
+- **Writing an exam needs no NOC.** Only the interview, DV or joining stage does.
+- **Never use the AGM or CM as the channel for a rule question.** Put it in writing to **HO HRD** (`hohrd_calcutta@ucobank.in`, 033-4455-7379).
+- **When the NSPCL call letter arrives:** send one short email to HRD with the call letter attached, asking for the NOC / "through proper channel" forwarding per policy. Keep the sent email and any reply.
+- **Ask HRD, in one email now, for:** the leave policy for probationers, the exam-leave policy, and a copy of the signed bond deed. These are rules, not favours.
+- **Do not argue or explain at the desk.** If asked in person, say "I have applied through HR as per policy."
+
+### 🗓️ Dated actions
+| By | Action |
+| :--- | :--- |
+| **Today 24 Nov** | Verify PGCIL / BHEL / StockHolding / BPSCL / EXIM on official portals. Confirm DFO posting. Answer the safety question to someone you trust. |
+| **Wed 25 Nov** | Email HRD for the policies (above). |
+| **by Fri 27 Nov** | **Written CL for Sat 5 Dec** with the NFL admit card attached. Use CL or exam leave per policy. Do not use a hallway request. |
+| **by 3 Dec** | StockHolding. |
+| **by 6 Dec** | BPSCL (if CS listed). |
+| **4 Dec eve** | Bengaluru travel for NFL. **5 Dec** NFL exam. |
+| **by 11 Dec** | EXIM (if CS/IT). |
+| **22 Dec** | NICL Phase-II (if cleared). |
+| **by 28 Dec** | BHEL IT/CS application. |
+| **late Dec / early Jan** | NSPCL interview (NOC email + CL as soon as the call letter lands). |
+
+### 🛠️ Work protection (AGM message pattern, 5 Nov)
+- Pipeline asked by the AGM: **UAT.Dev > UAT.DCAC > UAT.CR > UAT.Signoff > UAT.PT.VA > UAT.SRC.Code > CR.Go.Live.** DR drill planned ~13 Nov night, ≥20 days.
+- **Reply style that works:** short, dated, system-first. *"Sir, UAT.Dev deployed Thu. DCAC pack Mon. Will update after sign-off."* He asked for "system running live", not long messages. Long justifications read as defensiveness.
+- Reliable delivery is the NOC insurance: a visibly delivering officer is far harder to refuse.
+
+### 📚 Learning spine (24 Nov): [`LEARNING-PLAN-NOV26-FEB27.md`](LEARNING-PLAN-NOV26-FEB27.md) — one plan for Java/Spring (tutor-led, 4 small apps → real UCO Realty trace) + GATE/PSU (question-first). PowerGrid via GATE 2026 is out of reach (30.03 marks vs 63–80 cutoffs); GATE 2028 is the real attempt.
+
+### 🩺 Wellbeing (Confirmed: reported panic attacks, "I feel dying")
+- See a doctor once for the panic attacks (GP, then psychiatrist if advised). It is treatable, and a record helps if leave or NOC friction escalates.
+- **Tele-MANAS 14416** — free, 24x7.
+- Keep Vidhi / parents in the loop. Don't carry this alone.
+- Non-negotiable rules stay: **no resignation without an appointment letter in hand.** Bond ≈ ₹2L (price, not a prison); clears ~Sept 2028.
 
 ---
 

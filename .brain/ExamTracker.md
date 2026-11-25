@@ -8,6 +8,16 @@
 | **Outcome** | Did not clear the sectional cut-off. OBC cut-off reported around 68 |
 | **Lesson** | Aptitude (10/50) is the biggest gap. Tech is close to the line |
 
+## 🔄 UPDATE 24 Nov 2026 (self-reported)
+| Exam | Status |
+|------|--------|
+| **NSPCL Sr. Asst. Engineer (IT/ERP)** | ✅ **Shortlisted for interview** — last wk Dec / first wk Jan. NOC needed at interview. |
+| **NFL MT (IT) — re-exam** | 📅 **Sat 5 Dec 2026, Bengaluru** (original sitting cancelled/re-conducted). Bank working Saturday → CL needed. |
+| **ISRO ICRB SC (CS)** | Taken 29 Oct (Kolkata). Result pending. |
+| **NICL AO Phase-I** | Taken 17 Nov. Result pending. Phase-II 22 Dec if cleared. |
+| **CONCOR MT/AO (MIS)** | Taken. Result pending. |
+| **New to verify (Inferred)** | BHEL ET IT/CS (28 Dec) · StockHolding (3 Dec) · BPSCL (6 Dec) · EXIM (11 Dec) · POWERGRID ET CS (reported closed 18 Nov) |
+
 ## 🟡 UPCOMING EXAMS (Oct 2026)
 | Exam | Date | Venue | Status |
 |------|------|-------|--------|
@@ -375,3 +385,8 @@
   - **GATE Score**: **337** | **Marks**: **25.33 / 100** | **AIR**: **10944** (out of 69,242)
   - **Status**: **QUALIFIED under OBC-NCL** (OBC-NCL cutoff: 23.7, General cutoff: 26.4)
   - **File Location**: `C:\Programs\Learning\Gov jobs\DA26S81313017_ScoreCard.pdf`
+
+## 🔄 UPDATE 25 Nov 2026 — NSPCL
+| Item | Status |
+|---|---|
+| NSPCL Sr. Asst. Engineer (IT/ERP), Advt 01/2026 | Interview in abeyance since 04 Nov; **new tentative window: last week Dec 2026 / first week Jan 2027** (email 25 Nov); exact date by email. Listed #10 of 10; 2 seats; odds ~5–8% (Inferred). Prep: ERP-heavy, bank at `Notes/NSPCL/NSPCL-Interview-Bank.md`. |

@@ -1220,3 +1220,23 @@ _New sessions are appended above this line. Each entry follows the format:_
 - UPPSC Polytechnic Lecturer exam is officially rescheduled to **06 September 2026**, which decompresses the immediate schedule but requires long-term steady preparation.
 - Staying focused and avoiding anxiety while waiting for the MSTC final merit list.
 - Managing post-relapse neurological recovery, enforcing PS5 quarantine rules, and re-establishing high-performance habits.
+
+### Session 94 -- 24 Nov 2026
+- **Type:** Planning / Reset (distress check-in)
+- **What happened:** User reported 8 weeks of unhappiness at UCO Bank DIT, panic attacks, unequal leave/comp-off treatment, and fear of AGM blocking NOC. WhatsApp screenshots (5 Nov) show AGM demanding live system and the UAT.Dev > DCAC > CR > Signoff > PT.VA > SRC.Code > Go-Live pipeline. Status updates: NSPCL shortlisted for interview (late Dec/early Jan); NFL re-exam Sat 5 Dec Bengaluru; NICL Ph-I, CONCOR, ISRO taken. Fresh recruitment sweep done (Inferred, aggregator-sourced).
+- **Topics covered:** NOC strategy, leave/CL for 5 Dec, work-reporting style, recruitment sweep, wellbeing
+- **Files updated:** NextSteps §00, TrackedJobs, ExamTracker, UCO-BANK-DECISION-AUDIT §8
+- **Weak areas identified:** Defending AI-assisted Java; workplace communication under pressure
+- **Next goals:** Verify PGCIL/BHEL/StockHolding/BPSCL/EXIM officially; HRD policy email; CL for 5 Dec by 27 Nov; NSPCL interview prep + NOC email when call letter lands
+
+### Session 95 -- 24 Nov 2026 -- NSPCL score card + interview odds
+- **Own scorecard (candidate dashboard, Roll 26011701, OBC):** Subject Knowledge **35.50/80 (44%)** · General Aptitude **21.00/40 (52.5%)** · **Total 56.50/120 (47.1%)**. Qualified both sections, shortlisted for interview.
+- **Math (Inferred):** final = 85% test + 15% interview. Interview can only overturn a test gap of roughly 3-4 marks (a 17-pt interview-percentage swing = ~2.5 final points). It is a tie-breaker and a minimum gate, not a rescue. 1 OBC-NCL seat (UR 1 also open if score beats UR). 2024 precedent: 15 shortlisted -> 3 selected (~5:1). Others' scores/shortlist size NOT known -> check the shortlist notice for count per category.
+- **Honest odds (Inferred):** ~15-25% for the OBC seat; unknown until shortlist size is read. Decision: attend, prepare 2 weeks (Notes/NSPCL/), NOC via HRD email only after the call letter lands.
+- **Update (user-reported, 24 Nov):** 10 shortlisted = 5 for UR seat + 5 for OBC-NCL seat (~5:1 per seat). Baseline odds ~20% (range 15-30%); rank among the 5 unknown. Helps: an OBC candidate beating the UR cutoff frees the OBC seat; no-shows/NOC failures among other candidates.
+- **2024 order test (Confirmed from nspcl.co.in PDFs "NSPCL Website Result.pdf" / "Selected Candidates Result.pdf"):** shortlist order is NOT by roll/app number (same style as 2026). IT/ERP 2024: 15 shortlisted, selected = shortlist positions **1, 4, 5** (final list kept the same relative order). HR 2024: 10 shortlisted, selected = positions **6 and 10**. => IT supports "ordered by merit" (3 of top 5; chance ~2% if random); HR shows even #10 can win (likely reserved-category seat or interview). 2026: user is #10 of 10 -> if merit-ordered, last overall; odds ~5-10%, not zero. 2026 list says interview date 23.11.2026 (yesterday) -> verify email/site (possible typo for 23.12).
+
+### Session 95 (cont.) -- 25 Nov 2026 -- The campaign
+- **User decision:** all-out until a PSU offer or GATE 2028 cracked; Java at office only. Plan written as `LEARNING-PLAN-NOV26-FEB27.md` §9; question bank created at `Notes/NSPCL/NSPCL-Interview-Bank.md` (96 Qs, ERP/cyber-security heavy).
+- **NSPCL status (Confirmed, user-pasted):** abeyance notice 04 Nov; 25 Nov email: interview last week Dec 2026 / first week Jan 2027 (tentative). Syllabus pasted: C/Python/OOP, DS, Algo, OS, DBMS, CN, Web, **ERP architecture & enterprise systems**, Cyber Security. User says ERP appeared heavily in the exam and post name is IT/ERP -> ERP gets a daily slot (~25 h by 20 Dec).
+- **Next:** ERP Step 0 (recall exam questions); CL for 5 Dec by 27 Nov; doctor visit; 5:30 DBMS block.

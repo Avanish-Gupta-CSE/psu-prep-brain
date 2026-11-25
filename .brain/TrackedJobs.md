@@ -13,6 +13,10 @@ Before answering any user query, the agent must check this file, compare it with
 
 These are jobs where Avanish has already completed significant selection rounds. We are actively monitoring them for results or next round schedules.
 
+> **🔄 24 Nov 2026 status updates (self-reported):** **NSPCL = SHORTLISTED, interview last wk Dec / first wk Jan** (NOC needed at interview — see NextSteps §00-NOC). **NFL = exam RE-CONDUCTED Sat 5 Dec, Bengaluru** (1st Saturday = bank working day → CL needed by 27 Nov). NICL Ph-I (17 Nov), CONCOR and ISRO (29 Oct) exams TAKEN — results pending.
+>
+> **🆕 Sweep 24 Nov (Inferred, aggregator-sourced — verify officially):** BHEL ET IT/CS (to 28 Dec) · StockHolding Officer Trainee (3 Dec) · BPSCL MT Tech via GATE (6 Dec) · EXIM Bank MT (11 Dec) · POWERGRID ET CS 21 posts (reported closed 18 Nov, GATE 2026 score — verify if missed) · SIDBI (no confirmed notice). Details in `NextSteps.md` §00.
+
 ### 0. NSPCL -- Senior Assistant Engineer (IT/ERP), E1 Grade
 * **Advt No.**: `01/2026` (NTPC-SAIL Power Company Ltd, New Delhi)
 * **Application No**: `2606002174` (submitted 14 Sept 2026)
@@ -357,3 +361,6 @@ We are actively scraping and checking the careers portals for these organization
    - "Bank Jobs" / "Specialist Officer" listings
 2. Conduct regular queries like: `"site:iffco.in careers"`, `"site:kribhco.net recruitment"`, and `"indgovtjobs.in PSU computer science IT"`.
 3. If new IT/CS, JTO, SO, Assistant Manager, or Systems MT notifications are found, immediately update this file and present them to Avanish.
+
+## 25 Nov 2026 — NSPCL update
+- Notice of 04 Nov: interview process in abeyance (administrative reasons). Email 25 Nov: interview last week of Dec 2026 / first week of Jan 2027 (tentative), exact dates later. Check registered email and nspcl.co.in/page/10 daily. NOC email to HO HRD when the call letter lands.

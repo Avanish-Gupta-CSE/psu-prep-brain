@@ -176,3 +176,16 @@ All of these gaps have been injected directly into your shared-core revision not
 | 14 | Merge vs. Quick Sort | Merge (lists, stable, guaranteed O(n log n)); Quick (arrays, in-place, unstable) | `Notes/Shared-Core/DATA-STRUCTURES-ALGORITHMS.md` |
 | 15 | Floyd-Warshall DP | All-pairs shortest path in O(V^3) time. Handles negative weights correctly. | `Notes/Shared-Core/DATA-STRUCTURES-ALGORITHMS.md` |
 
+
+## Work-side gaps (added 24 Nov 2026)
+- **Defending AI-assisted Java/Spring code** unaided (see `UCO-STACK-RAMP-UP-PLAN.md`) — pressure rises with the UAT/DCAC/CR pipeline.
+- **Upward communication under pressure:** long justification messages read as defensive. Use short dated status lines.
+- **Process literacy:** UAT > DCAC > CR > Signoff > PT/VA > SRC code review > Go-Live — learn each gate's artefacts so delays are explained by gate, not by "changes in requirements".
+
+## Added 25 Nov 2026 — NSPCL interview gaps
+| Area | Gap | Fix |
+|---|---|---|
+| **ERP (SAP-style)** | No hands-on; weighting was heavy in the exam | Daily 30–60 min ERP slot, 3-page sheet, 40 oral Qs by 20 Dec |
+| **Cyber security** | Not studied yet | 1-page cheat sheet + 20 Qs (Interview Bank §E) |
+| **Defending AI-assisted Java** | Needs a calm, concrete answer | Rehearse the answer + trace one real request aloud |
+| **Spoken answers** | Written/MCQ strength, oral untested | 3 voice mocks (~10, 14, 20 Dec) |

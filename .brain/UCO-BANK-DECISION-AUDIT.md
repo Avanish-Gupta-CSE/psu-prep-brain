@@ -153,4 +153,18 @@ The prior position was a private-sector engineer with no PSU offer, writing exam
 
 ---
 
+## 8. Addendum — 24 Nov 2026 (8 weeks in): the regret, recorded honestly
+
+**What he reports:** no day at UCO has felt good; rigid leave (comp-off denied to him while allowed to others); no 5-day week parity he hoped for; panic attacks; fear of AGM-level obstruction on NOC. He now calls joining a mistake.
+
+**Audit position:** the verdict is **unchanged but reframed.** The original reasoning (the only real offer, a floor, an exit funded by salary) still holds. What the audit under-weighted was **day-to-day culture and leave rigidity**, a real cost, not a footnote. The decision was sound on risk; it was not free on wellbeing.
+
+**What this changes:**
+- G3 (soft review) is now **data-rich: job-shaped discomfort, not only STC-shaped.** DIT work itself is demanding (UAT pipeline, DR drill, AI-assisted Java he must defend).
+- **Exit stays the plan; speed is not the lever, paper is.** No resignation without an appointment letter. Pipeline in motion: NSPCL interview (Dec/Jan), NFL re-exam (5 Dec), ISRO/NICL/CONCOR results, BHEL/StockHolding/BPSCL/EXIM applications.
+- **NOC route:** HO HRD in writing, only once a call letter exists (see NextSteps §00-NOC). Not through the AGM.
+- **Health first:** panic attacks warrant a doctor, independent of any career outcome.
+
+---
+
 *Source basis: `UCOBank/INTERVIEW-DEBRIEF-2026-06-17.md`, `Berkadia-Exit-Documents/UCO-BANK-JOINING-DOSSIER.md`, `Form-Filling-Dossier/FORM-FILLING-CHEAT-SHEET.md`, `.brain/Progress.md` Sessions 23-36, `.brain/ExamTracker.md`, `.brain/TrackedJobs.md`, and the official UCO Bank advertisement `HO/HRM/RECR/2025-26/COM-04`.*
