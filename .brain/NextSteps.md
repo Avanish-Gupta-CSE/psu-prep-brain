@@ -25,6 +25,23 @@ Read this file first to understand the current priority queue and the immediate 
 | **Check daily** | NSPCL email, careers page, TrackedJobs. |
 **Rules:** missed block = skip; minimum day = Block A; <50% hours for 2 weeks → shrink the plan; one half-day off a week.
 
+### §000-B — BHEL ET 2027 (Confirmed from Advt 02/2026, read 25 Nov 2026) — **now the second priority**
+> **BHEL's exam is 27 Jan 2027 — 10 days BEFORE GATE.** It is BHEL's **own CBE, not GATE**. 10 IT/CS posts (UR 4, EWS 1, OBC 3, SC 1, ST 1), posting Delhi, 1:5 shortlist, **75% CBE + 25% interview**, bond ₹5L/3 yr, CTC ~₹12L.
+> **Application: 25 Nov → 28 Dec 2026.** Exam **27 Jan 2027**. 2024 OBC-IT interview cutoff **130.5/240 = 54.4%**; target **150+/240 (62.5%)**.
+> Full intel: `Notes/BHEL/BHEL-ET-2027-INTEL.md` · plan: `Notes/GATE/PREP-PLAN-BUCKETS-TO-JAN-2027.md`.
+| By | Action |
+|---|---|
+| **This week** | **APPLY to BHEL** (₹1,072; 5 city choices, Kolkata first). Do not leave it to January. |
+| 20 Dec | Reach 54% in a BHEL-shaped mock (240-mark, 45 s/question) |
+| 26 Jan | Taper. BHEL is the next morning. |
+| **27 Jan** | **BHEL CBE.** Then 10 days of pure GATE. |
+
+### §000-C — GATE 2027 official (Confirmed from gate2027.iitm.ac.in, 25 Nov 2026)
+- **Pattern:** 65 Q / 100 marks / 180 min · GA 15 · Engg Maths 13 · CS 72 · MCQ + MSQ + NAT · −1/3 and −2/3 on MCQ only.
+- **Syllabi revised for GATE 2027** — do not study from a 2026 syllabus PDF.
+- **Dates:** exam 6–7, 13–14, 20–21 Feb 2027 · city allotment 4 Jan 2027 · **result 19 Mar 2027**.
+- **NAT and MSQ carry no negative marking** → never leave a NAT blank; attempt every MSQ.
+
 ---
 
 ## 🧭 §00 — LIVE STATE: 24 Nov 2026 (supersedes the 21 Oct block below where they differ)

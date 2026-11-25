@@ -18,6 +18,37 @@
 | **CONCOR MT/AO (MIS)** | Taken. Result pending. |
 | **New to verify (Inferred)** | BHEL ET IT/CS (28 Dec) · StockHolding (3 Dec) · BPSCL (6 Dec) · EXIM (11 Dec) · POWERGRID ET CS (reported closed 18 Nov) |
 
+## 🔄 UPDATE 25 Nov 2026 — BHEL ET 2027 (official) + GATE 2027 pattern (official)
+
+### BHEL Engineer/Executive Trainee 2027 — Advt 02/2026 — **Confirmed from careers.bhel.in**
+| Field | Detail |
+|---|---|
+| **IT/CS posts** | **10** — UR 4 · EWS 1 · OBC 3 · SC 1 · ST 1 · posting **Delhi** |
+| Application | **25 Nov 2026, 10:00 → 28 Dec 2026, 23:45** |
+| **Exam** | **27 Jan 2027** — BHEL's **own Computer Based Examination, NOT GATE** |
+| Selection | CBE → 1:5 shortlist per discipline+category → DV + Interview |
+| Final merit | **75% CBE + 25% interview** · min qualifying 40% UR/EWS, 30% OBC/SC/ST |
+| Age | ≤27 as on 01.11.2026 (born on/after 01.11.1999); +3 OBC-NCL |
+| Pay | ₹50,000 basic in training → ₹60,000 basic; CTC ~₹12.0 L |
+| Bond | **₹5,00,000 · 3 years excluding training** |
+| Posting lock-in | **10 years** at allocated unit — no transfer requests |
+| NOC | PSU employees: through proper channel / NOC at DV-cum-Interview |
+| **Pattern** | ~~Not published~~ — cutoffs are "out of 240" in 2019 and 2024. Question count and duration **Unverified**; English section exists. BHEL's "Exam Pattern.pdf" link is broken (404, 25 Nov). |
+| **2024 cutoffs, IT** | Interview: UR 146.75 / **OBC 130.50** / 240. Final: UR 70.17 / **OBC 60.00** / 100. |
+| **Target** | **150+/240 (62.5%)** to clear OBC interview + final comfortably |
+| Past papers | **None exist publicly** — the AD states papers are never disclosed |
+
+### GATE 2027 — official pattern and dates — **Confirmed from gate2027.iitm.ac.in**
+| Field | Detail |
+|---|---|
+| Pattern | 65 Q · 100 marks · 180 min · GA 15 · Engg Maths 13 · CS 72 · MCQ/MSQ/NAT |
+| Negative | MCQ −1/3 (1 mark), −2/3 (2 marks); **none for MSQ/NAT** |
+| Syllabus | **Revised for 2027** — re-read before the next block |
+| Exam | 6–7 · 13–14 · 20–21 Feb 2027 |
+| City allotment / result | 4 Jan 2027 / **19 Mar 2027** |
+
+> **Sequence change:** BHEL (27 Jan) now precedes GATE (from 6 Feb). Plan = BHEL-shaped prep with GATE overlap, then 10 days of pure GATE. See `Notes/GATE/PREP-PLAN-BUCKETS-TO-JAN-2027.md`.
+
 ## 🟡 UPCOMING EXAMS (Oct 2026)
 | Exam | Date | Venue | Status |
 |------|------|-------|--------|

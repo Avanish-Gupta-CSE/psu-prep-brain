@@ -17,6 +17,19 @@ These are jobs where Avanish has already completed significant selection rounds.
 >
 > **🆕 Sweep 24 Nov (Inferred, aggregator-sourced — verify officially):** BHEL ET IT/CS (to 28 Dec) · StockHolding Officer Trainee (3 Dec) · BPSCL MT Tech via GATE (6 Dec) · EXIM Bank MT (11 Dec) · POWERGRID ET CS 21 posts (reported closed 18 Nov, GATE 2026 score — verify if missed) · SIDBI (no confirmed notice). Details in `NextSteps.md` §00.
 
+## 🔴 BHEL — Engineer/Executive Trainee 2027 (Advt 02/2026) — **VERIFIED OFFICIAL, 25 Nov 2026**
+> Source: `careers.bhel.in` → `et_st_2027/ET Detailed AD 2026.pdf`. Full intel: `Notes/BHEL/BHEL-ET-2027-INTEL.md`.
+
+| Field | Detail |
+|---|---|
+| **IT/CS posts** | **10** (UR 4 · EWS 1 · OBC 3 · SC 1 · ST 1) · **posting Delhi** |
+| **Apply** | **25 Nov 2026, 10:00 → 28 Dec 2026, 23:45** · fee ₹1,072 (OBC) |
+| **Exam** | **27 Jan 2027** — BHEL's own CBE, **not GATE** |
+| Selection | CBE → 1:5 shortlist → DV + interview · final **75% CBE + 25% interview** |
+| **2024 OBC-IT bar** | Interview **130.50/240 (54.4%)** · final **60.00/100** · **target 150+/240** |
+| Bond / CTC | ₹5,00,000 · 3 yr after training · ~₹12.0 L CTC · **10-year posting lock-in** |
+| Status | 🟢 **APPLY THIS WEEK** — the exam precedes GATE by 10 days |
+
 ### 0. NSPCL -- Senior Assistant Engineer (IT/ERP), E1 Grade
 * **Advt No.**: `01/2026` (NTPC-SAIL Power Company Ltd, New Delhi)
 * **Application No**: `2606002174` (submitted 14 Sept 2026)
