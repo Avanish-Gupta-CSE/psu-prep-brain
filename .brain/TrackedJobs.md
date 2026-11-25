@@ -132,7 +132,7 @@ These are immediate high-priority applications that Avanish must fill now:
 | Target | Posts | Deadline | Status / Action |
 | :--- | :--- | :--- | :--- |
 | **NICL AO (incl. IT Officer)** | 321 AO posts (Aggregator) | **28 Oct 2026** | 🔴 **DECISION NEEDED + verify on nicl.co.in** — form open, not applied |
-| **Cabinet Secretariat DFO (Technical)** | 250 total — **112 for GATE CS** | **15 Nov 2026 (applications by POST)** | ⭐ **STRONG FIT** — uses GATE 2024–26 score (user: GATE 2026 CS 350), Nil fee, Pay Level-7, New Delhi. Shortlist = GATE score → interview. Draft the postal pack |
+| **Cabinet Secretariat DFO (Technical)** | 250 total — **112 for GATE CS** | ❌ **CLOSED 15 Nov 2026 — NOT APPLIED** | **User decision 25 Nov 2026: GATE 2026 score (350 / 30.03 marks) judged too low for a 5× shortlist, so the postal form was not sent.** Logged as MISSED BY CHOICE, not by accident. Re-open only with a GATE 2027/2028 score. GATE scorecard ID for future cycles: `CS26S31313020`. |
 | **NABARD IT Specialist** | 16 | **26 Oct 2026** | 🟡 Verify eligibility + pattern on nabard.org |
 | **ICAR IASRI IT Professional** | 19 | **28 Oct 2026** | 🟡 Govt research IT role — check age/experience fit |
 | **CDAC Technical & Non-Technical** | 899+ | **26 Oct 2026** | 🟡 Filter CS/IT-grade posts on cdac.in |

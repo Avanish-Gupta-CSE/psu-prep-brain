@@ -34,12 +34,12 @@ Read this file first to understand the current priority queue and the immediate 
 ### Facts that changed since 25 Oct (self-reported 24 Nov — Confirmed by user)
 | Item | Status |
 | :--- | :--- |
-| **NSPCL Sr. Asst. Engineer (IT/ERP)** | ✅ **SHORTLISTED FOR INTERVIEW** (score 56.5/120: SK 35.5/80, GA 21/40; odds ~15–25% for 1 OBC seat, Inferred). Interview **last week of Dec or first week of Jan.** Final = 85% test + 15% interview. **NOC needed at interview** (see §00-NOC). |
+| **NSPCL Sr. Asst. Engineer (IT/ERP)** | ✅ **SHORTLISTED FOR INTERVIEW** (score 56.5/120: SK 35.5/80, GA 21/40; **odds ~5–8%** for 1 OBC seat, Inferred — revised down 25 Nov, was 15–25%). Listed **#10 of 10**. Interview **last week of Dec or first week of Jan.** Final = 85% test + 15% interview. **NOC needed at interview** (see §00-NOC). |
 | **NFL MT (IT)** | Exam is being **RE-CONDUCTED Sat 5 Dec 2026, Bengaluru.** 5 Dec is the **1st Saturday = a bank working day** → needs a CL. |
 | **NICL AO Phase-I** | Taken (17 Nov). Result pending. Phase-II 22 Dec if cleared. |
 | **CONCOR MT/AO (MIS)** | Exam taken. Result pending. |
 | **ISRO ICRB SC (CS)** | Taken 29 Oct. Result pending. |
-| **Cabinet Sec. DFO** | ⚠️ Confirm the envelope was posted before 15 Nov (not recorded in .brain). |
+| **Cabinet Sec. DFO (Advt 02/2026)** | ❌ **CLOSED — NOT APPLIED (user-confirmed 25 Nov 2026).** Reason: GATE 2026 score 350 / 30.03 marks judged too low for the 5× shortlist. Deadline was 15 Nov 2026. No action; do not re-open. Next DFO-type cycle = with a GATE 2027/2028 score. |
 
 ### 🔎 Fresh recruitment sweep — 24 Nov 2026 (**Inferred — aggregator-sourced; verify on each official portal before applying**)
 | Org / Post | Deadline | Note | Action |
@@ -62,7 +62,7 @@ Read this file first to understand the current priority queue and the immediate 
 ### 🗓️ Dated actions
 | By | Action |
 | :--- | :--- |
-| **Today 24 Nov** | Verify PGCIL / BHEL / StockHolding / BPSCL / EXIM on official portals. Confirm DFO posting. Answer the safety question to someone you trust. |
+| **Today 24 Nov** | Verify PGCIL / BHEL / StockHolding / BPSCL / EXIM on official portals. ~~Confirm DFO posting~~ → ❌ DFO **closed, not applied** (25 Nov). Answer the safety question to someone you trust. |
 | **Wed 25 Nov** | Email HRD for the policies (above). |
 | **by Fri 27 Nov** | **Written CL for Sat 5 Dec** with the NFL admit card attached. Use CL or exam leave per policy. Do not use a hallway request. |
 | **by 3 Dec** | StockHolding. |

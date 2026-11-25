@@ -4,16 +4,46 @@
 
 | Field | Value |
 |-------|-------|
-| **Active Phase** | **Phase 8: UCO Bank — IN POST (joined 28 Sept 2026)** · induction at STC Salt Lake → DIT, HO-2 thereafter |
+| **Active Phase** | **Phase 8: UCO Bank — IN POST (joined 28 Sept 2026)** · DIT HO-2, Kolkata · **Phase 9 (exit pipeline) running in parallel** |
 | **Career Baseline** | **EMPLOYED — UCO Bank SO (JMGS-I), Kolkata.** App ID `7241178423`. Gross ₹86,589/mo · effective ~₹13.4–14.4 LPA. Bond 2 yr / ₹2L (clears ~Sept 2028). |
-| **Secondary Track** | ⚠️ **GATE 2027 form — closes 5 Oct 2026** · PGCIL/PSU-ET via GATE (exit pipeline) · ISRO ICRB (submitted, test date TBA) · CONCOR (submitted) · CIL/NFL/HLL/IFFCO result watch |
-| **MSTC Status** | **WAITLISTED (Reserve Panel, 53.00/100 — Active to July 2027)** |
-| **Study Streak** | Reset for Phase 8 — new rhythm: 1h morning + 1h evening weekdays, 4–5h Sat/Sun (**floor 12–15 h/week**) |
-| **Last Session** | 18 Oct 2026 -- Wellbeing check passed (user reports OK). Home in Bareilly (IFFCO). IOCL result: NOT SELECTED (Sec A 37.75/50, Sec B 10/50). Plan set for Java backend (UCO-Realty) + NSPCL 25 Oct (Kolkata) + ISRO 29 Oct + NICL AO form. |
-| **Resume From** | `UCOBank/PHASE-8-TRAINING-AND-EXIT-STRATEGY.md` — **Action 1: fill GATE 2027 form before 5 Oct** (DigiLocker first) · Action 2: get leave policy + bond deed copy from HR |
-| **Overall Mood** | Difficult — Week 1 at UCO feels oppressive (Hindi-dominant STC, rigid leave, urge to exit). **Reframe: induction shock, not the job; discomfort = build the exit plan, don't panic-exit.** Funded, not trapped — realistic exit window Apr–Jul 2027. |
+| **Campaign (25 Nov 2026)** | **All-out until a PSU offer letter OR GATE 2028 cracked.** Spine = `LEARNING-PLAN-NOV26-FEB27.md` **§9**. Java learned at the office only. ERP = centre of gravity for the NSPCL interview. |
+| **Live pipeline** | **NSPCL interview last wk Dec / first wk Jan** (shortlisted, 56.5/120, #10 of 10, odds ~5–8%) · **NFL MT re-exam Sat 5 Dec, Bengaluru** (CL needed by 27 Nov) · NICL Ph-I / CONCOR / ISRO results pending · NICL Ph-II 22 Dec if cleared · BHEL / StockHolding / BPSCL / EXIM verify + apply · **GATE 2027 submitted** (6–7, 13–14, 20–21 Feb; result 19 Mar 2027) |
+| **Closed tracks** | ❌ IOCL not selected · ❌ HPCL not qualified · ❌ MSTC not selected · ❌ HAL DT did not make the cut · ❌ **DFO 02/2026 — not applied (user decision 25 Nov: GATE 2026 score too low)** |
+| **Study rhythm** | Block A 5:30–6:45 (subject of the day + 20 PYQs) · Block B 7:00–8:15 (second subject + 30 min ERP, or 60 min ERP/interview) · commute phone work · Block C ≥60 min night · **lights out 11:30–12:00, wake 5:15** |
+| **Last Session** | **25 Nov 2026 (Session 99)** — repo truth pass: DFO closed, session numbers fixed, `AGENTS.md` rewritten, handoff files restored. Earlier: Session 98 (campaign set, NSPCL deferred to late Dec/early Jan, ERP bank written). Morning panic episode, safety check answered **no** at 06:34. |
+| **Resume From** | `.brain/NextSteps.md` **§000**. Immediate: **ERP Step 0** (recall the 25 Oct ERP questions into `NSPCL-Interview-Bank.md` §A) · **CL for Sat 5 Dec by Fri 27 Nov** · **doctor visit for the panic attacks** · five DSA warm-up answers. |
+| **Overall Mood** | Difficult but stabilising — 8 weeks into UCO with panic episodes and leave/comp-off friction. **Frame: employed floor, funded exit, no resignation without a letter.** Wellbeing comes before the plan. |
+
 
 ## Session Log
+
+### Session 99 -- 25 Nov 2026 -- 🧹 Repo truth pass + DFO closed
+- **DFO 02/2026 (Cabinet Secretariat, 112 CS posts) = ❌ CLOSED, NOT APPLIED (user-confirmed).** Reason given: GATE 2026 score 350 / 30.03 marks judged too low for a 5× shortlist. Logged in `NextSteps.md` §00, `TrackedJobs.md`, `ExamTracker.md`. **Re-open only with a GATE 2027/2028 score; stop carrying it as an open question.**
+- **Repo hygiene:** the 24–25 Nov sessions had duplicated the 25 Oct session numbers — renumbered to **96 / 97 / 98** and moved from the file tail to the top of the log. Current Status header refreshed (was frozen at 18 Oct). Root `AGENTS.md` rewritten (was frozen at 01 Sept / "HAL sprint is live"). Restored `AGENT-HANDOFF-PROMPT.md` and `CONVERSATION-LOG-24-25-NOV-2026.md`, which were lost when the branch was switched before the commit.
+- **Branch:** work now lives on `agent/open` (created from `main` at `c35fecc`).
+- **NSPCL careers page check:** no new notice — Advt 01/2026 still ends at *NOTICE ABEYANCE*. New **Advt 03/2026 — Field Engineers (Power Station), fixed-term** appeared; unread, likely not CS.
+- **Still open:** ERP Step 0 · CL for Sat 5 Dec by Fri 27 Nov · doctor for the panic attacks · five DSA warm-up answers.
+
+### Session 98 -- 25 Nov 2026 -- 🎯 The campaign
+- **User decision:** all-out until a PSU offer or GATE 2028 cracked; Java at office only. Plan written as `LEARNING-PLAN-NOV26-FEB27.md` §9; question bank created at `Notes/NSPCL/NSPCL-Interview-Bank.md` (96 Qs, ERP/cyber-security heavy).
+- **NSPCL status (Confirmed, user-pasted):** abeyance notice 04 Nov; 25 Nov email: interview last week Dec 2026 / first week Jan 2027 (tentative). Syllabus pasted: C/Python/OOP, DS, Algo, OS, DBMS, CN, Web, **ERP architecture & enterprise systems**, Cyber Security. User says ERP appeared heavily in the exam and post name is IT/ERP -> ERP gets a daily slot (~25 h by 20 Dec).
+- **Panic episode 06:28** — grounding given; **safety check at 06:34 answered "no"** to self-harm thoughts. Reduced plan issued (Block A may be zero).
+- **Next:** ERP Step 0 (recall exam questions); CL for 5 Dec by 27 Nov; doctor visit; 5:30 DBMS block.
+
+### Session 97 -- 24 Nov 2026 -- NSPCL score card + interview odds
+- **Own scorecard (candidate dashboard, Roll 26011701, OBC):** Subject Knowledge **35.50/80 (44%)** · General Aptitude **21.00/40 (52.5%)** · **Total 56.50/120 (47.1%)**. Qualified both sections, shortlisted for interview.
+- **Math (Inferred):** final = 85% test + 15% interview. Interview can only overturn a test gap of roughly 3-4 marks (a 17-pt interview-percentage swing = ~2.5 final points). It is a tie-breaker and a minimum gate, not a rescue. 1 OBC-NCL seat (UR 1 also open if score beats UR). 2024 precedent: 15 shortlisted -> 3 selected (~5:1).
+- **Odds history (Inferred):** 15–25% → ~20% → 5–10% → **5–8%** once the shortlist of 10 was read and he was #10. Final working figure: **5–8%**.
+- **Update (user-reported, 24 Nov):** 10 shortlisted = 5 for UR seat + 5 for OBC-NCL seat (~5:1 per seat); rank among the 5 unknown. Helps: an OBC candidate beating the UR cutoff frees the OBC seat; no-shows/NOC failures among other candidates.
+- **2024 order test (Confirmed from nspcl.co.in PDFs "NSPCL Website Result.pdf" / "Selected Candidates Result.pdf"):** shortlist order is NOT by roll/app number (same style as 2026). IT/ERP 2024: 15 shortlisted, selected = shortlist positions **1, 4, 5**. HR 2024: 10 shortlisted, selected = positions **6 and 10**. => IT supports "ordered by merit" (3 of top 5; chance ~2% if random); HR shows even #10 can win. 2026: user is #10 of 10 -> if merit-ordered, last overall; odds ~5–8%, not zero.
+
+### Session 96 -- 24 Nov 2026 -- Planning / reset (distress check-in)
+- **Type:** Planning / Reset (distress check-in)
+- **What happened:** User reported 8 weeks of unhappiness at UCO Bank DIT, panic attacks, unequal leave/comp-off treatment, and fear of AGM blocking NOC. WhatsApp screenshots (5 Nov) show AGM demanding live system and the UAT.Dev > DCAC > CR > Signoff > PT.VA > SRC.Code > Go-Live pipeline. Status updates: NSPCL shortlisted for interview (late Dec/early Jan); NFL re-exam Sat 5 Dec Bengaluru; NICL Ph-I, CONCOR, ISRO taken. Fresh recruitment sweep done (Inferred, aggregator-sourced).
+- **Topics covered:** NOC strategy, leave/CL for 5 Dec, work-reporting style, recruitment sweep, wellbeing
+- **Files updated:** NextSteps §00, TrackedJobs, ExamTracker, UCO-BANK-DECISION-AUDIT §8
+- **Weak areas identified:** Defending AI-assisted Java; workplace communication under pressure
+- **Next goals:** Verify PGCIL/BHEL/StockHolding/BPSCL/EXIM officially; HRD policy email; CL for 5 Dec by 27 Nov; NSPCL interview prep + NOC email when call letter lands
 
 ### Session 95 -- 25 Oct 2026 -- 🎯 Cabinet Secretariat DFO: the GATE target was mis-aimed
 - **Recovered the real DFO notice** (Advt `02/2026`, Employment News 17–23 Oct, pp. 48–49). Employment News site is unreachable from here (connection refused, even via `--resolve` to 164.100.60.191); `cabsec.gov.in/more/vacancies` is **empty**. Route that worked: **`indgovtjobs.in/2026/10/cabinet-secretariat-dfo-technical.html`**, whose links point at Google Drive — downloaded directly with `drive.usercontent.google.com/download?id=<id>&export=download&confirm=t`. The notification is a **scan** (needs rendering + reading), the **application form has a text layer** (`pdftotext` works).
@@ -25,6 +55,7 @@
 - **Fit caveat, stated plainly**: Group 'B' **Non-Gazetted**, all-India transfer, **field postings**, character & antecedent verification, Cabinet Secretariat (the DFO cadre is widely understood to sit in the R&AW technical wing — *Inferred, not confirmed by the ad*). **This is not township PSU life and not a grade upgrade on UCO.** Choose it as a technical exit, not as the township dream.
 - **Pack to assemble** (needed for DFO and reusable for every future cycle): typed A-4 form in English capitals · self-attested Matric/10+2/B.Tech mark-sheets · birth certificate or PAN · GATE scorecard (CS26S31313020) · **OBC-NCL certificate in Annexure-II format** · Aadhaar · 2 passport photos with name + DOB on the back. No column blank; unsigned or incomplete = summary rejection.
 - **Action**: post by **~8–10 Nov**, not 15 Nov.
+- **⚠️ Correction 25 Nov 2026:** the pack was never posted. **DFO = CLOSED, NOT APPLIED** — GATE 2026 score (350 / 30.03) judged too low for the 5× shortlist. See Session 99. The GATE-as-curriculum finding still stands; the "best-converting door" line was conditional on reaching ~40 marks, which did not happen in 2026.
 
 ### Session 94 -- 25 Oct 2026 -- 🎯 NSPCL post-exam: process, seat math, and the NOC fork
 - **NSPCL test written** (Sun 25 Oct, 10:00–12:00, Dakshineswar). Revision sheet built same morning at `Notes/NSPCL/NSPCL-Technical-Revision.md` (570 lines, 10 parts) — committed `c6358cb`.
@@ -1210,33 +1241,16 @@ _New sessions are appended above this line. Each entry follows the format:_
 
 | Phase | Period | Target | Status | Completion |
 |-------|--------|--------|--------|------------|
-| Phase 1 | 14 Mar - 18 Mar | MSTC MT GD | COMPLETED | 100% |
-| Phase 2 | 09 May - 21 May | MSTC MT Final Interview (Systems) | COMPLETED | 100% |
-| Phase 3 | 22 May - 04 Jun | UPPSC Polytechnic Lecturer & Core CS Maintenance | ACTIVE | 20% |
+| Phase 6 | 01–06 Sep 2026 | HAL Design Trainee (CS) CBT | CLOSED — did not make the cut | 100% |
+| Phase 7 | 23–24 Sep 2026 | IOCL Engineers/Officers (CS/IT) CBT | CLOSED — not selected (Sec A 37.75/50, Sec B 10/50) | 100% |
+| Phase 8 | 28 Sep 2026 → rolling | UCO Bank — in post (containment + capability build) | ACTIVE | ongoing |
+| Phase 9 | Oct 2026 → Dec 2027 | Exit pipeline — NSPCL interview, NFL re-exam, PSU CBTs, GATE 2027 | ACTIVE | ongoing |
 
 ## Blockers and Concerns
 
-- Back to Berkadia work shifts (11 AM - 8 PM) limiting study blocks to early mornings/late nights.
-- UPPSC Polytechnic Lecturer exam is officially rescheduled to **06 September 2026**, which decompresses the immediate schedule but requires long-term steady preparation.
-- Staying focused and avoiding anxiety while waiting for the MSTC final merit list.
-- Managing post-relapse neurological recovery, enforcing PS5 quarantine rules, and re-establishing high-performance habits.
+- **Leave friction** at UCO — comp-off/CL felt unequal; get the policy in writing from HO HRD, not from the AGM.
+- **Panic attacks** — doctor visit still open. Sleep floor 11:30–12:00 → 5:15 is part of the treatment, not a study tactic.
+- **NOC uncertainty** — applying and writing exams needs none; the interview/DV/joining stage does. Route: written request to `hohrd_calcutta@ucobank.in` with the call letter attached.
+- **Defending AI-assisted Java** — the real workplace risk; fixed by tracing every change, not by more tutorials.
+- **One-seat exams** — NSPCL/NFL-type posts with 1 OBC-NCL seat need ~84–88%; count seats before applying.
 
-### Session 94 -- 24 Nov 2026
-- **Type:** Planning / Reset (distress check-in)
-- **What happened:** User reported 8 weeks of unhappiness at UCO Bank DIT, panic attacks, unequal leave/comp-off treatment, and fear of AGM blocking NOC. WhatsApp screenshots (5 Nov) show AGM demanding live system and the UAT.Dev > DCAC > CR > Signoff > PT.VA > SRC.Code > Go-Live pipeline. Status updates: NSPCL shortlisted for interview (late Dec/early Jan); NFL re-exam Sat 5 Dec Bengaluru; NICL Ph-I, CONCOR, ISRO taken. Fresh recruitment sweep done (Inferred, aggregator-sourced).
-- **Topics covered:** NOC strategy, leave/CL for 5 Dec, work-reporting style, recruitment sweep, wellbeing
-- **Files updated:** NextSteps §00, TrackedJobs, ExamTracker, UCO-BANK-DECISION-AUDIT §8
-- **Weak areas identified:** Defending AI-assisted Java; workplace communication under pressure
-- **Next goals:** Verify PGCIL/BHEL/StockHolding/BPSCL/EXIM officially; HRD policy email; CL for 5 Dec by 27 Nov; NSPCL interview prep + NOC email when call letter lands
-
-### Session 95 -- 24 Nov 2026 -- NSPCL score card + interview odds
-- **Own scorecard (candidate dashboard, Roll 26011701, OBC):** Subject Knowledge **35.50/80 (44%)** · General Aptitude **21.00/40 (52.5%)** · **Total 56.50/120 (47.1%)**. Qualified both sections, shortlisted for interview.
-- **Math (Inferred):** final = 85% test + 15% interview. Interview can only overturn a test gap of roughly 3-4 marks (a 17-pt interview-percentage swing = ~2.5 final points). It is a tie-breaker and a minimum gate, not a rescue. 1 OBC-NCL seat (UR 1 also open if score beats UR). 2024 precedent: 15 shortlisted -> 3 selected (~5:1). Others' scores/shortlist size NOT known -> check the shortlist notice for count per category.
-- **Honest odds (Inferred):** ~15-25% for the OBC seat; unknown until shortlist size is read. Decision: attend, prepare 2 weeks (Notes/NSPCL/), NOC via HRD email only after the call letter lands.
-- **Update (user-reported, 24 Nov):** 10 shortlisted = 5 for UR seat + 5 for OBC-NCL seat (~5:1 per seat). Baseline odds ~20% (range 15-30%); rank among the 5 unknown. Helps: an OBC candidate beating the UR cutoff frees the OBC seat; no-shows/NOC failures among other candidates.
-- **2024 order test (Confirmed from nspcl.co.in PDFs "NSPCL Website Result.pdf" / "Selected Candidates Result.pdf"):** shortlist order is NOT by roll/app number (same style as 2026). IT/ERP 2024: 15 shortlisted, selected = shortlist positions **1, 4, 5** (final list kept the same relative order). HR 2024: 10 shortlisted, selected = positions **6 and 10**. => IT supports "ordered by merit" (3 of top 5; chance ~2% if random); HR shows even #10 can win (likely reserved-category seat or interview). 2026: user is #10 of 10 -> if merit-ordered, last overall; odds ~5-10%, not zero. 2026 list says interview date 23.11.2026 (yesterday) -> verify email/site (possible typo for 23.12).
-
-### Session 95 (cont.) -- 25 Nov 2026 -- The campaign
-- **User decision:** all-out until a PSU offer or GATE 2028 cracked; Java at office only. Plan written as `LEARNING-PLAN-NOV26-FEB27.md` §9; question bank created at `Notes/NSPCL/NSPCL-Interview-Bank.md` (96 Qs, ERP/cyber-security heavy).
-- **NSPCL status (Confirmed, user-pasted):** abeyance notice 04 Nov; 25 Nov email: interview last week Dec 2026 / first week Jan 2027 (tentative). Syllabus pasted: C/Python/OOP, DS, Algo, OS, DBMS, CN, Web, **ERP architecture & enterprise systems**, Cyber Security. User says ERP appeared heavily in the exam and post name is IT/ERP -> ERP gets a daily slot (~25 h by 20 Dec).
-- **Next:** ERP Step 0 (recall exam questions); CL for 5 Dec by 27 Nov; doctor visit; 5:30 DBMS block.
