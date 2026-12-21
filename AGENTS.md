@@ -16,16 +16,17 @@ All agents must optimize for exam readiness, memory continuity, and the student'
 
 - **Career baseline: SECURED — UCO Bank SO (JMGS-I), DIT HO-2, Kolkata (joined 28 Sept 2026).** Every remaining exam is an **upgrade attempt from a paid officer post**, not survival. Verdict: `.brain/UCO-BANK-DECISION-AUDIT.md`. Bond + probation clear ~Sept 2028.
 - **Campaign: all-out, no stop until (1) a PSU offer letter or (2) GATE 2028 is cracked.** Success is measured by **process** (weekly hours, PYQs attempted, mocks analysed), never by a single result. Spine: `.brain/LEARNING-PLAN-NOV26-FEB27.md` **§9**.
-- **Near-term order: NFL MT re-exam (Sat 5 Dec, Bengaluru) → NSPCL interview → GATE depth.**
-  - **CL for Sat 5 Dec must be filed in writing by Fri 27 Nov** with the admit card attached.
+- **Goal (set 21 Dec 2026): Navratna/Maharatna PSU by end-2028 via GATE CS top-100 AIR** (GATE 2027 = first attempt, GATE 2028 = top-100 cycle; after PSU: UPSC IFS / ESE Electronics, parked). File: `.brain/GOAL-NAVRATNA-2028.md`. **Wellbeing red flag 21 Dec 2026:** daily crying at home, "bad thoughts", confidence gone, feels treated as untouchable at work → safety question asked; Tele-MANAS 14416; no 3h sleep; no new plan while distressed.
+- **Near-term order: BHEL ET IT/CS form (hard close Mon 28 Dec 23:45; exam 27 Jan) → NSPCL interview → GATE 2027 (6–21 Feb).**
+  - **BHEL ET IT/CS form is NOT filed yet — ₹1,072, apply by Sun 27 Dec.**
   - **NSPCL Sr. Asst. Engineer (IT/ERP):** shortlisted, 56.5/120, listed #10 of 10, 2 seats (UR 1 + OBC-NCL 1), final = 85% test + 15% interview, odds **~5–8%** (Inferred). Interview window **last week Dec 2026 / first week Jan 2027**, exact date by email. The "23.11.2026" on the shortlist is stale.
 - **ERP is the centre of gravity for the NSPCL interview** (post is IT/ERP and ERP was heavy in the 25 Oct paper): 30 min Mon/Wed/Fri inside Block B, 60 min Tue/Thu, 2 h each weekend. Bank: `Notes/NSPCL/NSPCL-Interview-Bank.md`. Assume SAP-style, but **NSPCL's actual ERP is Unverified** — ask the panel.
 - **Java is learned at the office through real tasks, never in study blocks.** Read and trace every AI-generated change; 15 min/day of "why did this work" into `uco-learning-monk/LEARNING_LOG.md`. The real stack is Spring Boot 4.1.2 / Java 25 / JSP / Oracle — **trust the repo's `pom.xml`, not the older Java 17 / Boot 3.2.5 / React / JWT plans.**
-- **NOC:** applying and writing exams needs **no NOC**. The interview / DV / joining stage does. Route: one short **written** request to HO HRD (`hohrd_calcutta@ucobank.in`, 033-4455-7379) with the call letter attached. **Never via the AGM or CM.** Keep the email trail.
+- **NOC:** applying and writing exams needs **no NOC**. The interview / DV / joining stage does. **NEW (21 Dec 2026): UCO requires the NOC application to be filed within 45 days of the recruitment advertisement date — for every exam, at application time.** Log every new exam's clock in `.brain/NOC-TRACKER.md`. Route: one short **written** request to HO HRD (`hohrd_calcutta@ucobank.in`, 033-4455-7379) with the call letter attached. **Never via the AGM or CM.** Keep the email trail.
 - **Standing rules from the audit:** do not withdraw any pending application · never resign without an appointment letter physically in hand · opt for leased accommodation over cash HRA · keep short dated status lines to the AGM for work protection.
-- **Closed tracks — reference only, never re-open:** IOCL (not selected), HPCL (not qualified), MSTC (not selected), HAL DT (did not make the cut), **Cabinet Secretariat DFO 02/2026 (not applied; user decision 25 Nov 2026 — GATE 2026 score judged too low)**.
-- **Result watch (no action):** NFL MT, IFFCO GET CBT2, STPI MTSS, ISP, HLL, Balmer Lawrie, ISRO ICRB, NICL AO, CONCOR.
-- **Admin gates to verify on official portals before relying on them** (aggregator-sourced = Inferred): BHEL ET IT/CS (~28 Dec), StockHolding (3 Dec), BPSCL (6 Dec), EXIM (11 Dec), POWERGRID (reported closed 18 Nov). **NICL Phase-II 22 Dec** if Phase-I clears.
+- **Closed tracks — reference only, never re-open:** IOCL (not selected), HPCL (not qualified), MSTC (not selected), HAL DT (did not make the cut), **Cabinet Secretariat DFO 02/2026 (not applied; user decision 25 Nov 2026 — GATE 2026 score judged too low)**, **NICL AO (not qualified, 21 Dec 2026)**, **ISRO ICRB SC (not qualified, 21 Dec 2026)**, **SPMCIL AM IT + ISP (missed, 21 Dec 2026)**, **NFL MT (closed, 21 Dec 2026)**, **RCFL MT IT (closed, 21 Dec 2026)**, **BEL Ghaziabad TE-I CS (missed 20 Dec 2026)**.
+- **Result watch (no action):** IFFCO GET CBT2, STPI MTSS, HLL, Balmer Lawrie, CONCOR, CERT-In.
+- **Next gates to verify on official portals:** **BHEL ET IT/CS (form due 28 Dec 23:45 — not filed)** · SIDBI exam (27 Dec) call letter · EXIM MT written test date · NSPCL interview call letter (`nspcl.co.in/page/10`) · GATE 2027 city slip 4 Jan · NOC clocks in `.brain/NOC-TRACKER.md`.
 
 ## Human Rules
 
@@ -60,3 +61,4 @@ All agents must optimize for exam readiness, memory continuity, and the student'
 - Keep notes crisp, scannable, and operational.
 - Prefer checklists, compact tables, question banks, and day-by-day plans over long prose.
 - Mark research sections as `Confirmed` or `Inferred` whenever the source confidence differs.
+- **Standing user preference (11 Dec 2026): answer in tables.** Every reply should lead with a table — deadline, action, time — so it can be read and acted on at a glance. Prose only for grounding, safety, or one-line explanation. No long paragraphs.

@@ -47,6 +47,8 @@ This directory is the persistent memory system for Avanish Gupta's PSU/Governmen
 | `MockTestLog.md` | Mock/PYQ scores and analysis | After every mock |
 | `Motivation.md` | Streaks, milestones, recovery log | Every session |
 | `QuickReference.md` | Formulae, shortcuts, exam-day tips | As topics are studied |
+| `AGENT-HANDOFF-PROMPT-13-DEC-2026.md` | Current paste-and-go prompt for any new agent (supersedes the 25 Nov version) | When the state materially changes |
+| `HOW-TO-BUILD-A-BRAIN.md` | Generic, project-agnostic spec for a `.brain/` memory layer + bootstrap prompt | Rarely — it is the design doc |
 
 ### Teaching Philosophy
 

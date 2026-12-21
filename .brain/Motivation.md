@@ -1,5 +1,16 @@
 # Motivation & Accountability
 
+## 🎯 Why (21 Dec 2026) — and the warning light
+
+| Field | Entry |
+|---|---|
+| **The goal** | Navratna/Maharatna PSU by **end-2028** via **GATE top-100 AIR**. Then UPSC CSE (IFS) / UPSC ESE Electronics. |
+| **The reason** | Bank: "people treat me like untouchable, talk with very bad reaction, nobody helps, everyone just pressures about work, no proper life balance." |
+| **The cost right now** | Cries daily at home · "bad thoughts" · confidence gone · lonely · GATE concentration broke mid-week |
+| **The reminder** | The goal is valid. The method is sleep 23:00–05:00, one class at a time, one page at a time. **No 3h nights, no self-blame.** |
+| **If it gets heavy** | Tele-MANAS **14416** (24×7, free) · KIRAN 1800-599-0019 · tell Vidhi / parents · feet flat, hand on chest, breathe 4-in / 6-out ×10 |
+| **Streak restart** | 21 Dec 2026 — not a failure; a restart after a hard week |
+
 ## Current Streak
 
 **Study Streak: 1 day** (Restarted 01 Sept 2026 -- HAL Design Trainee precision sprint)

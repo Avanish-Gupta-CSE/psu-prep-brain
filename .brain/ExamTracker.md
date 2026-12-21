@@ -421,3 +421,31 @@
 | Item | Status |
 |---|---|
 | NSPCL Sr. Asst. Engineer (IT/ERP), Advt 01/2026 | Interview in abeyance since 04 Nov; **new tentative window: last week Dec 2026 / first week Jan 2027** (email 25 Nov); exact date by email. Listed #10 of 10; 2 seats; odds ~5–8% (Inferred). Prep: ERP-heavy, bank at `Notes/NSPCL/NSPCL-Interview-Bank.md`. |
+
+## ✅ UPDATE 12 Dec 2026 — applications filed
+| Exam | Applied | Exam date | Note |
+|---|---|---|---|
+| EXIM Bank MT (Digital Technology) | 11 Dec (user) | Dec 2026, by call letter | 100 marks, 2.5 h, subjective |
+| SIDBI Grade A Systems/IT | Yes (user) | **Sun 27 Dec (tentative)** | Experience eligibility doubtful (Berkadia), see NextSteps |
+
+## 🔄 UPDATE 21 Dec 2026 — NOC 45-day rule · Sanchit 50-day GATE course · BHEL still open
+| Item | Status |
+|---|---|
+| **NOC rule (UCO)** | Confirmed (user): NOC application must be filed **within 45 days of the recruitment advertisement date** to get the NOC at interview. Tracker: `.brain/NOC-TRACKER.md`. NSPCL (07 Sep ad) pre-dates joining (28 Sep) → manual HRD request route. |
+| **EXIM Bank MT** | Applied 11 Dec · written test date by call letter · NOC clock ~27 Dec |
+| **SIDBI Grade A Systems/IT** | Applied 11 Dec · **exam Sun 27 Dec (tentative)** · NOC clock ~5 Jan |
+| **BHEL ET IT/CS** | **Form due 28 Dec 23:45** · exam **27 Jan 2027** · NOC clock ~9 Jan |
+| **RBI Grade A** | Closes 24 Dec 18:00 · conditional on written intimation to employer first · CBT 18 Jan 2027 |
+| **GATE 2027 prep** | Sanchit Jain KG 50-day live course (started 13 Dec). Live 07:00 DM + 19:00 DBMS. Progress 0/7 DM, 0/7 DBMS at 21 Dec → 14-lecture backlog (24h raw / 16h at 1.5x), cleared Fri 25–Sun 27 Dec. Tracker: `.brain/GATE-50DAY-COURSE.md` |
+| **BEL Ghaziabad TE-I (CS, 155)** | Missed — pre-registration closed 20 Dec (written 27 Dec) |
+
+## ❌ UPDATE 21 Dec 2026 — NICL, ISRO out; SPMCIL, NFL, RCFL closed
+| Exam | Outcome (user-confirmed 21 Dec 2026) |
+|---|---|
+| **NICL AO — IT Specialist** | ❌ **NOT QUALIFIED** (Phase-I). Phase-II 22 Dec cancelled → free GATE day. |
+| **ISRO ICRB SC (CS)** (29 Oct, Kolkata) | ❌ **NOT QUALIFIED.** |
+| **SPMCIL AM (IT)** + **ISP Supervisor (IT)** | ❌ **MISSED** — removed. |
+| **NFL MT (IT)** (re-exam 5 Dec) | ❌ Removed / closed. |
+| **RCFL MT (IT)** | ❌ Removed / closed. |
+| **BEL Ghaziabad TE-I (CS)** | ❌ Missed (pre-registration closed 20 Dec). |
+| **Live after cleanup** | EXIM MT (applied) · SIDBI Gr A Systems/IT (applied; exam 27 Dec tentative) · BHEL ET IT/CS (form due 28 Dec) · RBI Gr A (decide 23 Dec) · NSPCL interview (late Dec/early Jan) · GATE 2027 (6–21 Feb). |

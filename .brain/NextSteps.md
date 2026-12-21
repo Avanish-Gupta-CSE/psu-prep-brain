@@ -1,11 +1,44 @@
 # Next Steps & Handoff (PSU Exam Preparation Reboot & Sprints)
 
-Last updated: **25 Nov 2026 — see §000 first** · earlier: **October 21, 2026 (travel night)** — 🚕 **Left Bareilly by private cab → IGI Delhi → 22:00 flight to Kolkata (lands ~00:30 Thu 22 Oct).** 🎫 **NSPCL admit card PRINTED — exam Sun 25 Oct, Kolkata.** **ISRO 29 Oct = KOLKATA, SHIFT 1.** ✅ **GATE 2027 SUBMITTED.** 🎯 **Grand plan written: `CAREER-MASTER-PLAN-2026-2028.md`.** Previous: **RESET 18 Oct** — IOCL NOT selected (Sec A 37.75/50, Sec B 10/50).
+Last updated: **21 Dec 2026 — see the 21 Dec block first** · earlier: **October 21, 2026 (travel night)** — 🚕 **Left Bareilly by private cab → IGI Delhi → 22:00 flight to Kolkata (lands ~00:30 Thu 22 Oct).** 🎫 **NSPCL admit card PRINTED — exam Sun 25 Oct, Kolkata.** **ISRO 29 Oct = KOLKATA, SHIFT 1.** ✅ **GATE 2027 SUBMITTED.** 🎯 **Grand plan written: `CAREER-MASTER-PLAN-2026-2028.md`.** Previous: **RESET 18 Oct** — IOCL NOT selected (Sec A 37.75/50, Sec B 10/50).
 
 **🌐 Public dashboard:** https://avanish-gupta-cse.github.io/psu-prep-brain/ — the full plan, cutoffs and probability models, published 21 Oct 2026.
 
 This is the canonical resume-point file for any future login, agent, or chat system. 
 Read this file first to understand the current priority queue and the immediate day-by-day action plan.
+
+---
+
+## 🔴 UPDATE 21 Dec 2026 (Mon) — NOC 45-day rule · Sanchit 50-day live course · BHEL still open
+
+| Item | Status / next action |
+|---|---|
+| **NOC rule (NEW)** | **Confirmed (user):** UCO requires the NOC application **within 45 days of the recruitment advertisement date**; only then is the NOC given at interview. Tracked in **`.brain/NOC-TRACKER.md`** (clock for every exam, NSPCL playbook, email draft). Nothing sent. |
+| **NSPCL NOC** | Ad **07 Sep 2026** · applied **14 Sep** (before joining 28 Sep) · joined **28 Sep** · portal refuses (45-day window closed 22 Oct). Route: written request to HO HRD for a manual NOC, ask for circular date, parallel written query to NSPCL HR. Detail: `NOC-TRACKER.md` §3. |
+| **Filed** | **EXIM Bank MT** ✓ and **SIDBI Gr A (Systems/IT)** ✓ (both 11 Dec, user-confirmed). SIDBI exam **Sun 27 Dec (tentative)** — check email for admit card. |
+| **Still open** | **BHEL ET IT/CS — apply by 28 Dec 23:45** (₹1,072; exam 27 Jan 2027). Not filed. |
+| **GATE study** | **Sanchit Jain 50-day live course** is now the daily spine: live **07:00 DM** + **19:00 DBMS**, backlog 14 lectures (24h raw = 16h at 1.5x), cleared **Fri 25–Sun 27 Dec**. Full tracker + weekday template: **`.brain/GATE-50DAY-COURSE.md`**. |
+| **Sleep** | Proposed 02:00–05:00 **rejected** (3h = the reason attention broke mid-week — Inferred). Adopted **23:00–05:00 (6h)** + immediate bath/breakfast on waking. Night-shift day = no blocks, sleep first. |
+| **21 Dec sweep** | Nothing new eligible. Missed: **BEL Ghaziabad TE-I (CS) 155 posts** — pre-reg closed 20 Dec (written 27 Dec). Not eligible: Bank of Maharashtra GO 500 (3 yr as bank officer), IFFCO MT (F&A/CA), NHPC TE 205 (CE/EE/ME). **RBI Gr A closes 24 Dec 18:00** — conditional on written intimation to employer; decide by 23 Dec. |
+| **Results closed (21 Dec, user)** | ❌ **NICL AO — NOT QUALIFIED** (Phase-I; Phase-II 22 Dec is now a free day for GATE) · ❌ **ISRO ICRB SC (CS) — NOT QUALIFIED** · ❌ **SPMCIL AM (IT) + ISP — MISSED** · ❌ **NFL MT — removed** · ❌ **RCFL MT (IT) — removed**. No action; never re-open. |
+| **🎯 Goal set (21 Dec, user)** | **Navratna/Maharatna PSU by end-2028 via GATE top-100 AIR**; after PSU → UPSC CSE (IFS) / UPSC ESE Electronics (parked). Doc: **`GOAL-NAVRATNA-2028.md`**. Honest gap: 30.03 → ~75+ marks (Inferred). **GATE 2027 = first attempt · GATE 2028 = top-100 target cycle.** |
+| **⚠️ Wellbeing — RED FLAG (21 Dec)** | **Cries daily at home · "bad thoughts" · confidence gone · lonely · feels treated as untouchable at work.** Safety question asked 21 Dec (answer pending). Tele-MANAS 14416 given. **Study plan paused until he is safe/steady.** GP visit still open. |
+| **Open questions** | How is he (safety answer)? · SIDBI admit card for 27 Dec? · Live Class Schedule screenshot for next week's subjects? |
+
+---
+
+## ✅ UPDATE 12 Dec 2026 — EXIM and SIDBI filed (user-confirmed)
+| Application | Status | Next date |
+|---|---|---|
+| **EXIM Bank MT — Digital Technology** | Submitted 11 Dec (Confirmed, user) | Written test Dec 2026, date by call letter · interview Mumbai/Delhi |
+| **SIDBI Grade A — Systems/IT** (1 OBC seat) | Applied (Confirmed, user) | **Online exam Phase I & II: Sun 27 Dec (tentative)** · interview ~Feb 2027 |
+
+**Open points**
+- Save both application printouts and fee receipts.
+- SIDBI 2-yr IT experience relies on Berkadia counting as a listed large corporate's subsidiary. **Weak claim (Inferred):** Berkadia is an unlisted Berkshire–Jefferies JV. Collect proof of the group link before interview.
+- SIDBI needs employer NOC at interview: route via HO HRD only.
+- Exam-day signature must match the uploaded one (EXIM).
+- Next form: **BHEL ET IT/CS, closes 28 Dec.**
 
 ---
 
@@ -24,6 +57,21 @@ Read this file first to understand the current priority queue and the immediate 
 | **When the call letter lands** | NOC email to HO HRD with call letter attached; CL. |
 | **Check daily** | NSPCL email, careers page, TrackedJobs. |
 **Rules:** missed block = skip; minimum day = Block A; <50% hours for 2 weeks → shrink the plan; one half-day off a week.
+
+### §000-D — 11 Dec 2026 — job sweep (read before the study plan)
+Full detail: `TrackedJobs.md` → "11 Dec 2026 — LIVE JOB SWEEP". Confirmed deadlines, nearest first:
+| By | Action |
+|---|---|
+| **Fri 11 Dec (today)** | **EXIM Bank MT (Digital Technology/Cyber Security)** — 90 MT, OBC 25, age 21–28, B.Tech/MCA qualifies, CTC ≈₹25L. **Closes tonight.** Optional same-day: SIDBI Systems/IT (5 posts, 1 OBC, needs 2 yr IT exp). |
+| ~~Mon 14 Dec~~ | ~~Punjab & Sind Bank Manager IT~~ — **CORRECTED 11 Dec (official PSB notice): needs 3 yr post-qualification experience (cut-off 15.12.2026); you have 2 y 5 m → NOT ELIGIBLE. Do not apply.** Verified list: `APPLY-LIST-11-DEC-2026.md`. |
+| **Sat 12–Sun 20 Dec** | **RBI Grade A** (40, OBC 10, CBT 18 Jan) — apply by 24 Dec. |
+| **27 Dec** | **BHEL ET IT/CS apply — hard deadline 28 Dec (₹1,072).** Still not done. |
+| **This week** | **NICL Phase-I result (9 Dec) — search your roll in the PDF.** Phase-II 22 Dec if in. |
+| **also** | NSPCL: no new notice on nspcl.co.in/page/10 → still abeyance; call letter by email. |
+| **Log** | **BEL IT Project Engineer-I (23 posts) missed 9 Dec** — genuine fit, 2 days late. StockHolding (3 Dec) / BPSCL (6 Dec) status unconfirmed. |
+| **Ineligible** | HURL SAP IT, BoB AI Engineer (3 yr AI/ML), IPPB Cyber (6 yr), NLC GET (GATE **2025** only), DMRC/BECIL contract (pay cut). |
+
+**11 Dec evening — night shift from 20:00.** Plan adjusted: EXIM MT filed **before 18:00** (IBPS last-day gateways commonly close 18:00, not midnight — Inferred). NICL roll check done during a shift lull (PDF only, no payment). BHEL form moved to **Sat 12 Dec evening** — 12 Dec is the 2nd Saturday, a bank holiday, so sleep 07:30–13:30 first and do not schedule a morning block. No study blocks on shift nights.
 
 ### §000-B — BHEL ET 2027 (Confirmed from Advt 02/2026, read 25 Nov 2026) — **now the second priority**
 > **BHEL's exam is 27 Jan 2027 — 10 days BEFORE GATE.** It is BHEL's **own CBE, not GATE**. 10 IT/CS posts (UR 4, EWS 1, OBC 3, SC 1, ST 1), posting Delhi, 1:5 shortlist, **75% CBE + 25% interview**, bond ₹5L/3 yr, CTC ~₹12L.
