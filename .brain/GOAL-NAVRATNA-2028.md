@@ -26,7 +26,7 @@
 | Item | Detail |
 |---|---|
 | Reported | **Cries daily at home** · **"bad thoughts"** · rock-like confidence gone · lonely · feels treated as untouchable at work |
-| Safety check | **Asked 21 Dec 2026 — answer pending.** If any hint of self-harm: stop the plan, ask directly, **Tele-MANAS 14416** (24×7, free) / 1-800-891-4416, KIRAN 1800-599-0019, and reach a person physically near him (Vidhi / parents) |
+| Safety check | **Asked 21 Dec 2026 — answered NO.** "I will never do this — I was just sad and numb comparing how good it was at Berkadia and why I came to this place." Sadness/grief, not self-harm. If it ever changes: **Tele-MANAS 14416** (24×7, free) / 1-800-891-4416, KIRAN 1800-599-0019, and a person near him (Vidhi / parents) |
 | Doctor visit | Still open since Nov — **not a study item**, nudge once per session |
 | Rule | **No 3h sleep, no guilt, no new plan while distressed.** Panic day = Block A only (or zero) and it still counts |
 

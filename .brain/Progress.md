@@ -13,7 +13,7 @@
 | **Study rhythm (21 Dec)** | **Sanchit 50-day live course is the spine**: wake 05:00 → bath/breakfast → 05:45 backlog lecture at 1.5x (Tue–Thu) → **07:00–08:30 LIVE DM** → office 09:30–18:30 → **19:00 LIVE DBMS** → dinner → 15–20 PYQs on the day → **23:00 lights out (6h sleep)**. Backlog 14 lectures cleared Fri 25–Sun 27 Dec. Detail: `GATE-50DAY-COURSE.md` |
 | **Last Session** | **21 Dec 2026 (Session 101)** — results closed: NICL, ISRO not qualified; SPMCIL, NFL, RCFL removed. Live pipeline narrowed to BHEL (form due 28 Dec) + SIDBI/EXIM + NSPCL + GATE. Previous: Session 100 (NOC 45-day rule + Sanchit 50-day course plan). |
 | **Resume From** | `.brain/NextSteps.md` 21 Dec block + `.brain/GATE-50DAY-COURSE.md` §4–§5. Immediate: tonight 19:45 **ER Diagram Part 2 live** · 23:00 sleep · **BHEL form by Sun 27 Dec** · **NSPCL NOC email to HO HRD** (`NOC-TRACKER.md`) · GP appointment still open. |
-| **Overall Mood (21 Dec 2026)** | 🔴 **Low point reported:** cries daily at home, "bad thoughts", confidence gone, lonely; feels treated as untouchable at work. Safety question asked 21 Dec (answer pending); Tele-MANAS 14416 given; GP visit still open. **Frame: employed floor, funded exit, no resignation without a letter.** Wellbeing comes before the plan — no new plan while distressed. |
+| **Overall Mood (21 Dec 2026)** | Low and heavy: cries daily at home, confidence gone, lonely, feels treated as untouchable at work; grief comparing Berkadia vs UCO. **Safety question answered NO (21 Dec)** — sadness/numbness, not self-harm. Tele-MANAS 14416 on record; GP visit still open; sleep 23:00–05:00 enforced. **Frame: employed floor, funded exit, no resignation without a letter.** |
 
 
 ## Session Log
@@ -21,7 +21,7 @@
 ### Session 102 -- 21 Dec 2026 -- 🎯 Goal set: Navratna/Maharatna by end-2028 via GATE top-100 AIR + 🔴 wellbeing red flag
 - **Goal (user):** Navratna/Maharatna PSU by **end-2028**; route = **GATE CS top-100 AIR**; after PSU → UPSC CSE (IFS) / UPSC ESE Electronics. Created **`GOAL-NAVRATNA-2028.md`** (goal, honest gap: 30.03 → ~75+ marks; GATE 2027 baseline / GATE 2028 target cycle; parallel exits; non-negotiables). Updated AGENTS.md + NextSteps + Motivation.
 - **Reason (user):** at the bank he feels treated like untouchable, talked to with bad reaction, nobody helps, constant pressure, no work-life balance.
-- **🔴 Wellbeing:** cries daily at home; "bad thoughts"; confidence gone; lonely; this is why GATE concentration broke. Safety question asked; Tele-MANAS 14416 + grounding given. Study plan paused tonight. GP visit still open.
+- **🔴 Wellbeing:** cries daily at home; "bad thoughts"; confidence gone; lonely; this is why GATE concentration broke. Safety question asked; **answered NO — "I was sad and numb comparing Berkadia (how good it was) with UCO; I will never do this."** Tele-MANAS 14416 + grounding given anyway. GP visit still open. Sleep 23:00–05:00 enforced.
 - **Git:** brain-complex changes committed on `agent/open` and merged into `main` (local; not pushed).
 
 ### Session 101 -- 21 Dec 2026 -- 🧹 Results cleanup (NICL, ISRO out; SPMCIL, NFL, RCFL removed)
