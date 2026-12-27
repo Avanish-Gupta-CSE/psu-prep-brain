@@ -43,3 +43,14 @@
 - **Jetty #16257** tested commit 6a3018f pushed to fork; PR awaits user signing Eclipse ECA.
 - OpenMetadata #41687 (commit 15f33513) + Terraform AWS #52039 (b333b234) are saved as patches in `OpenSource/patches/`; tests unverified (disk/environment), Shipping gate for OM; do not open unverified PRs.
 - Board cards 034–037 added.
+
+## Remote sessions — Mac host → Lenovo laptop (set up 27 Dec 2026)
+
+- **OpenCode is the remote-session host on the Mac** (background service, `127.0.0.1:49374`). The Lenovo (personal Windows laptop, same Wi-Fi) is the client in a browser; sessions, repos, toolchains and `gh` auth all stay on the Mac.
+- **Host on LAN:** `opencode service set hostname 0.0.0.0` then `opencode service start`. Listen check: `lsof -nP -iTCP:49374 -sTCP:LISTEN` shows `*:49374`. Revert when done: `opencode service set hostname 127.0.0.1` then `opencode service start`.
+- **Pair a device:** `opencode pair` on the Mac → open the `http://192.168.1.31:49374/auth/connect/...` link on the Lenovo (one-time, 5 min). If only localhost is printed: `opencode pair --url http://192.168.1.31:49374`. After pairing the browser stays signed in (cookie up to 400 days) — bookmark `http://192.168.1.31:49374`.
+- **Away from home (relay fallback):** `opencode service set hostname 127.0.0.1`, `opencode service start`, `opencode pair --remote` → open the `https://…opentunnel.xyz/...` link. Consent accepted 21 Dec 2026; tunnel valid to 21 Mar 2027.
+- **Revoke all paired browsers:** `opencode service set password "<new-long-secret>"` then `opencode service start`.
+- **Keep the Mac reachable:** plug in AC and run `caffeinate -dimsu` while working from the Lenovo; leave the lid open.
+- **Windows side:** clone `https://github.com/Avanish-Gupta-CSE/psu-prep-brain.git` as `PSU-Prep` under `%USERPROFILE%\Documents\Projects\Personal` (public repo — no login needed; read-only mirror, `git pull --ff-only`). `OpenSource/repos/` is gitignored and not cloned. Mac `PSU-Prep` is the single writer; last remote push `58ba9ce` (27 Dec 2026) added the OSS track.
+- **Old DSH session** `session-c09510ab-c81e-4ed2-9d5e-2000a3f4098c` (DeepSeek Harness) does not appear in OpenCode; its output is the files in `OpenSource/` and this note.
