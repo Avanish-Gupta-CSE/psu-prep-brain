@@ -1,0 +1,201 @@
+From 6a3018f5e7f96dc8098fa2e26beb4c265b6d8a98 Mon Sep 17 00:00:00 2001
+From: Avanish-Gupta <avanish.gupta.official1@gmail.com>
+Date: Fri, 25 Dec 2026 21:22:58 +0530
+Subject: [PATCH] Fixes #16257 - Roll back ContainerLifeCycle.addManaged() on
+ failed start
+
+Only remove the bean if addBean() actually added it, so that a bean
+that was already present is left alone. When starting a newly added
+bean fails, remove it (which stops it) and add any exception thrown
+while stopping it as a suppressed exception to the start failure.
+---
+ .../util/component/ContainerLifeCycle.java    |  26 +++-
+ .../component/ContainerLifeCycleTest.java     | 114 ++++++++++++++++++
+ 2 files changed, 138 insertions(+), 2 deletions(-)
+
+diff --git a/jetty-core/jetty-util/src/main/java/org/eclipse/jetty/util/component/ContainerLifeCycle.java b/jetty-core/jetty-util/src/main/java/org/eclipse/jetty/util/component/ContainerLifeCycle.java
+index 27682eb..2d6fd5d 100644
+--- a/jetty-core/jetty-util/src/main/java/org/eclipse/jetty/util/component/ContainerLifeCycle.java
++++ b/jetty-core/jetty-util/src/main/java/org/eclipse/jetty/util/component/ContainerLifeCycle.java
+@@ -471,12 +471,16 @@ public class ContainerLifeCycle extends AbstractLifeCycle implements Container,
+      * and then ensures that the added bean is started iff this container
+      * is running.  Exception from nested calls to start are caught and
+      * wrapped as RuntimeExceptions
++     * <p>If this call added the bean and starting it fails, the bean is removed
++     * from this container (and stopped), and any exception thrown while stopping
++     * it is added as a suppressed exception to the start failure.
++     * A bean that was already present is not removed.</p>
+      *
+      * @param lifecycle the managed lifecycle to add
+      */
+     public void addManaged(LifeCycle lifecycle)
+     {
+-        addBean(lifecycle, true);
++        boolean added = addBean(lifecycle, true);
+         try
+         {
+             if (isRunning() && !lifecycle.isRunning())
+@@ -484,11 +488,29 @@ public class ContainerLifeCycle extends AbstractLifeCycle implements Container,
+         }
+         catch (RuntimeException | Error e)
+         {
++            if (added)
++                rollbackAddedBean(lifecycle, e);
+             throw e;
+         }
+         catch (Exception e)
+         {
+-            throw new RuntimeException(e);
++            RuntimeException failure = new RuntimeException(e);
++            if (added)
++                rollbackAddedBean(lifecycle, failure);
++            throw failure;
++        }
++    }
++
++    private void rollbackAddedBean(LifeCycle lifecycle, Throwable failure)
++    {
++        try
++        {
++            removeBean(lifecycle);
++        }
++        catch (Throwable stopFailure)
++        {
++            if (stopFailure != failure)
++                failure.addSuppressed(stopFailure);
+         }
+     }
+ 
+diff --git a/jetty-core/jetty-util/src/test/java/org/eclipse/jetty/util/component/ContainerLifeCycleTest.java b/jetty-core/jetty-util/src/test/java/org/eclipse/jetty/util/component/ContainerLifeCycleTest.java
+index 52887bd..44957cf 100644
+--- a/jetty-core/jetty-util/src/test/java/org/eclipse/jetty/util/component/ContainerLifeCycleTest.java
++++ b/jetty-core/jetty-util/src/test/java/org/eclipse/jetty/util/component/ContainerLifeCycleTest.java
+@@ -31,6 +31,7 @@ import static org.hamcrest.MatcherAssert.assertThat;
+ import static org.hamcrest.Matchers.containsInAnyOrder;
+ import static org.junit.jupiter.api.Assertions.assertEquals;
+ import static org.junit.jupiter.api.Assertions.assertFalse;
++import static org.junit.jupiter.api.Assertions.assertSame;
+ import static org.junit.jupiter.api.Assertions.assertThrows;
+ import static org.junit.jupiter.api.Assertions.assertTrue;
+ 
+@@ -734,4 +735,117 @@ public class ContainerLifeCycleTest
+         Collection<Bean> beans = container.getBeans(Bean.class);
+         assertEquals(1, beans.size());
+     }
++
++    @Test
++    public void testAddManagedRollbackOnStartFailure() throws Exception
++    {
++        ContainerLifeCycle container = new TestContainerLifeCycle("container");
++        container.start();
++
++        TestContainerLifeCycle bean = new TestContainerLifeCycle("bean")
++        {
++            @Override
++            protected void doStart() throws Exception
++            {
++                super.doStart();
++                throw new IllegalStateException("start failure");
++            }
++        };
++
++        IllegalStateException failure = assertThrows(IllegalStateException.class, () -> container.addManaged(bean));
++        assertEquals("start failure", failure.getMessage());
++        assertFalse(container.contains(bean));
++        assertFalse(bean.isRunning());
++        assertTrue(bean.isStopped());
++        assertEquals(1, bean.started.get());
++        assertEquals(1, bean.stopped.get());
++    }
++
++    @Test
++    public void testAddManagedRollbackStopsPartlyStartedBean() throws Exception
++    {
++        ContainerLifeCycle container = new TestContainerLifeCycle("container");
++        container.start();
++
++        TestContainerLifeCycle child = new TestContainerLifeCycle("child");
++        TestContainerLifeCycle bean = new TestContainerLifeCycle("bean")
++        {
++            @Override
++            protected void doStart() throws Exception
++            {
++                super.doStart();
++                // Add a managed bean while starting, so that it is started too.
++                addBean(child, true);
++                throw new IllegalStateException("start failure");
++            }
++        };
++
++        assertThrows(IllegalStateException.class, () -> container.addManaged(bean));
++        assertFalse(container.contains(bean));
++        assertFalse(bean.isRunning());
++        assertTrue(bean.isStopped());
++        assertEquals(1, child.started.get());
++        assertTrue(child.isStopped());
++        assertEquals(1, child.stopped.get());
++    }
++
++    @Test
++    public void testAddManagedDoesNotRollbackBeanAlreadyPresent() throws Exception
++    {
++        ContainerLifeCycle container = new TestContainerLifeCycle("container");
++        container.start();
++
++        TestContainerLifeCycle bean = new TestContainerLifeCycle("bean")
++        {
++            @Override
++            protected void doStart() throws Exception
++            {
++                super.doStart();
++                throw new IllegalStateException("start failure");
++            }
++        };
++
++        // Add the bean unmanaged while the container is running, so it is not started.
++        assertTrue(container.addBean(bean, false));
++        assertTrue(container.contains(bean));
++        assertTrue(container.isUnmanaged(bean));
++
++        // addManaged() sees that the bean is already present, then tries to start it.
++        assertThrows(IllegalStateException.class, () -> container.addManaged(bean));
++
++        // The pre-existing bean must neither be removed nor stopped by addManaged().
++        assertTrue(container.contains(bean));
++        assertTrue(container.isUnmanaged(bean));
++        assertTrue(bean.isFailed());
++        assertEquals(0, bean.stopped.get());
++    }
++
++    @Test
++    public void testAddManagedRollbackSuppressesStopFailure() throws Exception
++    {
++        ContainerLifeCycle container = new TestContainerLifeCycle("container");
++        container.start();
++
++        IllegalStateException startFailure = new IllegalStateException("start failure");
++        ContainerLifeCycle bean = new ContainerLifeCycle()
++        {
++            @Override
++            protected void doStart()
++            {
++                throw startFailure;
++            }
++
++            @Override
++            protected void doStop()
++            {
++                throw new IllegalArgumentException("stop failure");
++            }
++        };
++
++        IllegalStateException thrown = assertThrows(IllegalStateException.class, () -> container.addManaged(bean));
++        assertSame(startFailure, thrown);
++        assertFalse(container.contains(bean));
++        assertEquals(1, thrown.getSuppressed().length);
++        assertEquals("stop failure", thrown.getSuppressed()[0].getMessage());
++    }
+ }
+-- 
+2.39.5 (Apple Git-154)
+

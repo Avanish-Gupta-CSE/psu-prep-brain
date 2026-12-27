@@ -1,0 +1,83 @@
+From b333b2344e4a5ca6a9947a29b96e4ab956ff4284 Mon Sep 17 00:00:00 2001
+From: Avanish-Gupta <avanish.gupta.official1@gmail.com>
+Date: Fri, 25 Dec 2026 21:25:10 +0530
+Subject: [PATCH] r/aws_redshift_cluster: Set manage_master_password in Read
+
+---
+ .../6.x/unreleased/bug-20261225-212131.yaml   |  5 +++++
+ internal/service/redshift/cluster.go          |  2 ++
+ internal/service/redshift/cluster_test.go     | 20 +++++++++++++++----
+ 3 files changed, 23 insertions(+), 4 deletions(-)
+ create mode 100644 .changes/6.x/unreleased/bug-20261225-212131.yaml
+
+diff --git a/.changes/6.x/unreleased/bug-20261225-212131.yaml b/.changes/6.x/unreleased/bug-20261225-212131.yaml
+new file mode 100644
+index 00000000..4c3dc7f2
+--- /dev/null
++++ b/.changes/6.x/unreleased/bug-20261225-212131.yaml
+@@ -0,0 +1,5 @@
++kind: bug
++time: 2026-12-25T21:21:31.259284+05:30
++custom:
++    Body: Set `manage_master_password` during Read so importing clusters with a managed admin password no longer produces a diff
++    Impact: resource/aws_redshift_cluster
+diff --git a/internal/service/redshift/cluster.go b/internal/service/redshift/cluster.go
+index 92788555..d0c26f4b 100644
+--- a/internal/service/redshift/cluster.go
++++ b/internal/service/redshift/cluster.go
+@@ -240,6 +240,7 @@ func resourceCluster() *schema.Resource {
+ 				"manage_master_password": {
+ 					Type:          schema.TypeBool,
+ 					Optional:      true,
++					Computed:      true,
+ 					ConflictsWith: []string{"master_password", "master_password_wo"},
+ 				},
+ 				"manual_snapshot_retention_period": {
+@@ -668,6 +669,7 @@ func resourceClusterRead(ctx context.Context, d *schema.ResourceData, meta any)
+ 	d.Set("master_username", rsc.MasterUsername)
+ 	d.Set("master_password_secret_arn", rsc.MasterPasswordSecretArn)
+ 	d.Set("master_password_secret_kms_key_id", rsc.MasterPasswordSecretKmsKeyId)
++	d.Set("manage_master_password", aws.ToString(rsc.MasterPasswordSecretArn) != "")
+ 	if v, err := clusterMultiAZStatus(rsc); err != nil {
+ 		return sdkdiag.AppendFromErr(diags, err)
+ 	} else {
+diff --git a/internal/service/redshift/cluster_test.go b/internal/service/redshift/cluster_test.go
+index 35f751fc..12440141 100644
+--- a/internal/service/redshift/cluster_test.go
++++ b/internal/service/redshift/cluster_test.go
+@@ -1141,16 +1141,28 @@ func TestAccRedshiftCluster_manageMasterPassword(t *testing.T) {
+ 				),
+ 			},
+ 			{
+-				ResourceName:      resourceName,
+-				ImportState:       true,
+-				ImportStateVerify: true,
++				ResourceName:       resourceName,
++				ImportState:        true,
++				ImportStatePersist: true,
++				ImportStateVerify:  true,
+ 				ImportStateVerifyIgnore: []string{
+ 					names.AttrFinalSnapshotIdentifier,
+-					"manage_master_password",
+ 					"skip_final_snapshot",
+ 					names.AttrApplyImmediately,
+ 				},
+ 			},
++			{
++				Config: testAccClusterConfig_manageMasterPassword(rName),
++				ConfigPlanChecks: resource.ConfigPlanChecks{
++					PreApply: []plancheck.PlanCheck{
++						plancheck.ExpectResourceAction(resourceName, plancheck.ResourceActionNoop),
++					},
++				},
++				Check: resource.ComposeAggregateTestCheckFunc(
++					testAccCheckClusterExists(ctx, t, resourceName, &v),
++					resource.TestCheckResourceAttr(resourceName, "manage_master_password", acctest.CtTrue),
++				),
++			},
+ 		},
+ 	})
+ }
+-- 
+2.39.5 (Apple Git-154)
+

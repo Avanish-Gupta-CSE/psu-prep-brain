@@ -1,0 +1,65 @@
+From eae6687f389f50955330ce1916cfe3ee0d637673 Mon Sep 17 00:00:00 2001
+From: Avanish-Gupta <avanish.gupta.official1@gmail.com>
+Date: Fri, 25 Dec 2026 20:43:00 +0530
+Subject: [PATCH] fix: restore all JSON paths in one alias expression
+
+---
+ .changeset/fix-multi-json-alias.md                     |  6 ++++++
+ packages/common-utils/src/__tests__/clickhouse.test.ts | 10 ++++++++++
+ packages/common-utils/src/clickhouse/index.ts          |  6 +-----
+ 3 files changed, 17 insertions(+), 5 deletions(-)
+ create mode 100644 .changeset/fix-multi-json-alias.md
+
+diff --git a/.changeset/fix-multi-json-alias.md b/.changeset/fix-multi-json-alias.md
+new file mode 100644
+index 0000000..0bf4ec4
+--- /dev/null
++++ b/.changeset/fix-multi-json-alias.md
+@@ -0,0 +1,6 @@
++---
++'@hyperdx/common-utils': patch
++'@hyperdx/app': patch
++---
++
++Fix opening a row when one alias expression reads more than one JSON path. The alias map now restores every JSON replacement in the expression instead of only the last one.
+diff --git a/packages/common-utils/src/__tests__/clickhouse.test.ts b/packages/common-utils/src/__tests__/clickhouse.test.ts
+index 2a7d874..a287126 100644
+--- a/packages/common-utils/src/__tests__/clickhouse.test.ts
++++ b/packages/common-utils/src/__tests__/clickhouse.test.ts
+@@ -257,6 +257,16 @@ describe('chSqlToAliasMap - alias unit test', () => {
+     };
+     expect(res).toEqual(aliasMap);
+   });
++
++  it('restores both JSON paths in one alias expression', () => {
++    const res = chSqlToAliasMap({
++      sql: 'SELECT concat(LogAttributes.a, LogAttributes.b) AS both FROM otel_logs',
++      params: {},
++    });
++    expect(res).toEqual({
++      both: 'concat(LogAttributes.a, LogAttributes.b)',
++    });
++  });
+ });
+ 
+ describe('chSqlToAliasMap - resilient parsing of ClickHouse-specific SQL', () => {
+diff --git a/packages/common-utils/src/clickhouse/index.ts b/packages/common-utils/src/clickhouse/index.ts
+index bbce461..23e6f44 100644
+--- a/packages/common-utils/src/clickhouse/index.ts
++++ b/packages/common-utils/src/clickhouse/index.ts
+@@ -996,11 +996,7 @@ function selectColumnsToAliasMap(
+ 
+   // Replace the JSON replacement tokens with the original JSON expressions
+   for (const [alias, aliasExpression] of Object.entries(aliasMap)) {
+-    for (const [replacement, original] of jsonReplacements) {
+-      if (aliasExpression.includes(replacement)) {
+-        aliasMap[alias] = aliasExpression.replaceAll(replacement, original);
+-      }
+-    }
++    aliasMap[alias] = restoreReplacements(aliasExpression, jsonReplacements);
+   }
+ 
+   // Replace the backticked identifier replacements with the original quoted identifiers
+-- 
+2.39.5 (Apple Git-154)
+

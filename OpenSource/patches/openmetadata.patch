@@ -1,0 +1,140 @@
+From 15f33513500a39b7c19c415a9f3a63dd8e9666eb Mon Sep 17 00:00:00 2001
+From: Avanish-Gupta <avanish.gupta.official1@gmail.com>
+Date: Fri, 25 Dec 2026 21:24:10 +0530
+Subject: [PATCH] Fix data quality dimension missing from test case search list
+
+The test case search document denormalizes the data quality dimension to its name and drops the EntityReference. Unlike setFields and setFieldsInBulk, listFromSearchWithOffset never rehydrated the reference, so consumers reading a test case from the list, such as the test case Edit form, saw no dimension and fell back to the test definition default after an override was saved.
+---
+ .../service/jdbi3/TestCaseRepository.java     | 10 ++-
+ .../service/jdbi3/TestCaseRepositoryTest.java | 73 +++++++++++++++++++
+ 2 files changed, 81 insertions(+), 2 deletions(-)
+
+diff --git a/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseRepository.java b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseRepository.java
+index 4cd5d6f3..a80194bb 100644
+--- a/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseRepository.java
++++ b/openmetadata-service/src/main/java/org/openmetadata/service/jdbi3/TestCaseRepository.java
+@@ -314,8 +314,14 @@ public class TestCaseRepository extends EntityRepository<TestCase> {
+             q,
+             queryString,
+             securityContext);
+-    if (fields.contains(INCIDENT_STATUS_FIELD) && !nullOrEmpty(resultList.getData())) {
+-      fetchAndSetIncidentStatuses(resultList.getData());
++    if (!nullOrEmpty(resultList.getData())) {
++      // Search replaces the data quality dimension with its name, so the EntityReference has to
++      // be rehydrated like `setFields` and `setFieldsInBulk` do. Consumers such as the test case
++      // Edit form read the dimension from the listed entity, not from the search aggregation.
++      fetchAndSetDataQualityDimensions(resultList.getData());
++      if (fields.contains(INCIDENT_STATUS_FIELD)) {
++        fetchAndSetIncidentStatuses(resultList.getData());
++      }
+     }
+     return resultList;
+   }
+diff --git a/openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseRepositoryTest.java b/openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseRepositoryTest.java
+index da8f00be..76f9552d 100644
+--- a/openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseRepositoryTest.java
++++ b/openmetadata-service/src/test/java/org/openmetadata/service/jdbi3/TestCaseRepositoryTest.java
+@@ -18,6 +18,7 @@ import static org.mockito.Mockito.when;
+ 
+ import com.fasterxml.jackson.databind.JsonNode;
+ import jakarta.json.JsonObject;
++import jakarta.ws.rs.core.SecurityContext;
+ import java.time.Duration;
+ import java.util.ArrayList;
+ import java.util.HashMap;
+@@ -39,13 +40,18 @@ import org.openmetadata.schema.tests.type.TestCaseDimensionResult;
+ import org.openmetadata.schema.tests.type.TestCaseResult;
+ import org.openmetadata.schema.type.EntityReference;
+ import org.openmetadata.schema.type.Include;
++import org.openmetadata.schema.type.Relationship;
+ import org.openmetadata.schema.utils.JsonUtils;
++import org.openmetadata.schema.utils.ResultList;
+ import org.openmetadata.service.Entity;
+ import org.openmetadata.service.events.lifecycle.EntityLifecycleEventDispatcher;
+ import org.openmetadata.service.rdf.RdfUpdater;
+ import org.openmetadata.service.search.SearchAggregation;
+ import org.openmetadata.service.search.SearchListFilter;
+ import org.openmetadata.service.search.SearchRepository;
++import org.openmetadata.service.search.SearchResultListMapper;
++import org.openmetadata.service.security.DefaultAuthorizer;
++import org.openmetadata.service.security.policyevaluator.SubjectContext;
+ import org.openmetadata.service.util.EntityUtil.Fields;
+ import org.openmetadata.service.util.EntityUtil.RelationIncludes;
+ 
+@@ -383,6 +389,73 @@ class TestCaseRepositoryTest {
+     }
+   }
+ 
++  @Test
++  void searchListResultsHydrateTheDataQualityDimension() throws Exception {
++    DeleteBoundaries boundaries = new DeleteBoundaries();
++    UUID testCaseId = UUID.randomUUID();
++    UUID dimensionId = UUID.randomUUID();
++    EntityReference dimension =
++        new EntityReference()
++            .withId(dimensionId)
++            .withType(Entity.DATA_QUALITY_DIMENSION)
++            .withName("Timeliness")
++            .withDisplayName("Timeliness")
++            .withFullyQualifiedName("Timeliness");
++    when(boundaries
++            .collectionDAO
++            .relationshipDAO()
++            .findFromBatch(
++                List.of(testCaseId.toString()),
++                Relationship.RELATED_TO.ordinal(),
++                Entity.DATA_QUALITY_DIMENSION,
++                Entity.TEST_CASE))
++        .thenReturn(
++            List.of(
++                CollectionDAO.EntityRelationshipObject.builder()
++                    .fromId(dimensionId.toString())
++                    .toId(testCaseId.toString())
++                    .json("{}")
++                    .build()));
++
++    Map<String, Object> searchHit = new HashMap<>();
++    searchHit.put("id", testCaseId.toString());
++    searchHit.put("name", "row_count");
++    searchHit.put("fullyQualifiedName", TEST_CASE_FQN);
++    searchHit.put("entityLink", "<#E::table::service.database.schema.table>");
++    when(boundaries.searchRepository.listWithOffset(
++            any(), eq(10), eq(0), any(), any(), any(), any(), any()))
++        .thenReturn(new SearchResultListMapper(List.of(searchHit), 1L));
++
++    try (MockedStatic<Entity> entity = Mockito.mockStatic(Entity.class);
++        MockedStatic<DefaultAuthorizer> authorizer =
++            Mockito.mockStatic(DefaultAuthorizer.class)) {
++      TestCaseRepository repository = boundaries.registerRepositories(entity);
++      authorizer
++          .when(() -> DefaultAuthorizer.getSubjectContext(any()))
++          .thenReturn(mock(SubjectContext.class));
++      entity
++          .when(
++              () ->
++                  Entity.getEntityReferencesByIds(
++                      anyString(), anyList(), any(Include.class)))
++          .thenReturn(List.of(dimension));
++
++      ResultList<TestCase> result =
++          repository.listFromSearchWithOffset(
++              null,
++              new Fields(Set.of()),
++              null,
++              10,
++              0,
++              null,
++              null,
++              null,
++              mock(SecurityContext.class));
++
++      assertEquals("Timeliness", result.getData().get(0).getDataQualityDimension().getName());
++    }
++  }
++
+   /**
+    * Mocks of the two boundaries a test case result delete reaches — the JDBI DAOs (the database) and
+    * {@link SearchRepository} (the search cluster) — each counting how many times it is called.
+-- 
+2.39.5 (Apple Git-154)
+

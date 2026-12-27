@@ -1,0 +1,760 @@
+From f2dbdbe4d7f3c430168175c40a0f3d4b3256d026 Mon Sep 17 00:00:00 2001
+From: Avanish-Gupta <avanish.gupta.official1@gmail.com>
+Date: Fri, 25 Dec 2026 21:29:14 +0530
+Subject: [PATCH] feat(web): collapse long task descriptions
+
+---
+ .../components/task/task-description.test.tsx | 206 ++++++++++++++++++
+ .../src/components/task/task-description.tsx  |  60 ++++-
+ .../task/use-description-overflow.ts          |  31 +++
+ apps/web/src/index.css                        |  17 ++
+ i18n/az-AZ.json                               |   4 +
+ i18n/da-DK.json                               |   4 +
+ i18n/de-DE.json                               |   4 +
+ i18n/el-GR.json                               |   4 +
+ i18n/en-US.json                               |   4 +
+ i18n/es-ES.json                               |   4 +
+ i18n/fr-FR.json                               |   4 +
+ i18n/hi-IN.json                               |   4 +
+ i18n/id-ID.json                               |   4 +
+ i18n/it-IT.json                               |   4 +
+ i18n/ja-JP.json                               |   4 +
+ i18n/ko-KR.json                               |   4 +
+ i18n/mk-MK.json                               |   4 +
+ i18n/nl-NL.json                               |   4 +
+ i18n/pl-PL.json                               |   6 +-
+ i18n/pt-BR.json                               |   4 +
+ i18n/ru-RU.json                               |   4 +
+ i18n/tr-TR.json                               |   4 +
+ i18n/uk-UA.json                               |   4 +
+ i18n/vi-VN.json                               |   4 +
+ i18n/zh-CN.json                               |   4 +
+ i18n/zh-TW.json                               |   4 +
+ 26 files changed, 401 insertions(+), 3 deletions(-)
+ create mode 100644 apps/web/src/components/task/use-description-overflow.ts
+
+diff --git a/apps/web/src/components/task/task-description.test.tsx b/apps/web/src/components/task/task-description.test.tsx
+index d9113e9..c70d720 100644
+--- a/apps/web/src/components/task/task-description.test.tsx
++++ b/apps/web/src/components/task/task-description.test.tsx
+@@ -114,6 +114,42 @@ vi.mock("@/lib/shiki-highlighter", () => ({
+   getSharedShikiHighlighter: () => new Promise(() => {}),
+ }));
+ 
++const LONG_DESCRIPTION = Array.from(
++  { length: 30 },
++  (_, index) => `Paragraph ${index + 1}`,
++).join("\n\n");
++
++function stubResizeObserver() {
++  const observers = new Set<() => void>();
++  const original = globalThis.ResizeObserver;
++  class FakeResizeObserver {
++    constructor(private readonly callback: () => void) {}
++    observe() {
++      observers.add(this.callback);
++    }
++    unobserve() {
++      observers.delete(this.callback);
++    }
++    disconnect() {
++      observers.delete(this.callback);
++    }
++  }
++  globalThis.ResizeObserver =
++    FakeResizeObserver as unknown as typeof ResizeObserver;
++  return {
++    trigger() {
++      for (const callback of [...observers]) callback();
++    },
++    restore() {
++      if (original === undefined) {
++        Reflect.deleteProperty(globalThis, "ResizeObserver");
++      } else {
++        globalThis.ResizeObserver = original;
++      }
++    },
++  };
++}
++
+ describe("TaskDescription", () => {
+   it("offers members of the task's project even under another workspace's route", async () => {
+     const coords = vi
+@@ -491,4 +527,174 @@ describe("TaskDescription", () => {
+     expect(popup.className).toContain("w-auto");
+     expect(popup.className).not.toContain("w-full");
+   });
++
++  it("does not offer a collapse toggle for a short description", async () => {
++    mocks.tasks.set("short-description", {
++      id: "short-description",
++      description: "Short body",
++    });
++    const { container, unmount } = render(
++      <TaskDescription taskId="short-description" />,
++    );
++    try {
++      await waitFor(() =>
++        expect(
++          container.querySelector('[contenteditable="true"]'),
++        ).not.toBeNull(),
++      );
++      await new Promise(requestAnimationFrame);
++      expect(
++        container.querySelector(".kaneo-description-collapsed"),
++      ).toBeNull();
++      expect(
++        screen.queryByRole("button", {
++          name: "tasks:detail.description.showMore",
++        }),
++      ).toBeNull();
++    } finally {
++      unmount();
++    }
++  });
++
++  it("clips a long description until it is expanded and can collapse it again", async () => {
++    const resizeObserver = stubResizeObserver();
++    const taskId = "long-description";
++    mocks.tasks.set(taskId, { id: taskId, description: LONG_DESCRIPTION });
++    const { container, unmount } = render(<TaskDescription taskId={taskId} />);
++    try {
++      await waitFor(() => expect(mocks.editor?.isDestroyed).toBe(false));
++      await new Promise(requestAnimationFrame);
++      Object.defineProperty(mocks.editor!.view.dom, "scrollHeight", {
++        configurable: true,
++        value: 900,
++      });
++      act(() => resizeObserver.trigger());
++
++      await waitFor(() =>
++        expect(
++          container.querySelector(".kaneo-description-collapsed"),
++        ).not.toBeNull(),
++      );
++      // The whole document stays mounted while it is clipped, so expanding
++      // restores the description without rebuilding the editor.
++      expect(container.textContent).toContain("Paragraph 30");
++
++      const showMore = screen.getByRole("button", {
++        name: "tasks:detail.description.showMore",
++      });
++      expect(showMore).toHaveAttribute("aria-expanded", "false");
++      const contentId = showMore.getAttribute("aria-controls");
++      expect(contentId).toBeTruthy();
++      expect(document.getElementById(contentId!)).toHaveClass(
++        "kaneo-description-collapsed",
++      );
++
++      fireEvent.click(showMore);
++      await waitFor(() =>
++        expect(
++          container.querySelector(".kaneo-description-collapsed"),
++        ).toBeNull(),
++      );
++      const collapse = screen.getByRole("button", {
++        name: "tasks:detail.description.collapse",
++      });
++      expect(collapse).toHaveAttribute("aria-expanded", "true");
++
++      fireEvent.click(collapse);
++      await waitFor(() =>
++        expect(
++          container.querySelector(".kaneo-description-collapsed"),
++        ).not.toBeNull(),
++      );
++      expect(
++        screen.getByRole("button", {
++          name: "tasks:detail.description.showMore",
++        }),
++      ).toHaveAttribute("aria-expanded", "false");
++    } finally {
++      unmount();
++      resizeObserver.restore();
++    }
++  });
++
++  it("reveals the full editor when it is focused and keeps edits across collapse", async () => {
++    const resizeObserver = stubResizeObserver();
++    // jsdom doesn't lay out text, and focusing scrolls the selection into view.
++    const coordsAtPos = vi
++      .spyOn(EditorView.prototype, "coordsAtPos")
++      .mockReturnValue({ left: 0, right: 0, top: 0, bottom: 0 });
++    const taskId = "expanded-on-edit";
++    mocks.tasks.set(taskId, { id: taskId, description: LONG_DESCRIPTION });
++    const { container, unmount } = render(<TaskDescription taskId={taskId} />);
++    try {
++      await waitFor(() => expect(mocks.editor?.isDestroyed).toBe(false));
++      await new Promise(requestAnimationFrame);
++      Object.defineProperty(mocks.editor!.view.dom, "scrollHeight", {
++        configurable: true,
++        value: 900,
++      });
++      act(() => resizeObserver.trigger());
++      await waitFor(() =>
++        expect(
++          container.querySelector(".kaneo-description-collapsed"),
++        ).not.toBeNull(),
++      );
++
++      const editor = mocks.editor!;
++      act(() => {
++        editor.commands.focus();
++      });
++      await waitFor(() =>
++        expect(
++          container.querySelector(".kaneo-description-collapsed"),
++        ).toBeNull(),
++      );
++      expect(
++        screen.getByRole("button", {
++          name: "tasks:detail.description.collapse",
++        }),
++      ).toBeVisible();
++
++      mocks.save.mockClear();
++      act(() => {
++        editor.commands.insertContent(" edited");
++      });
++      await waitFor(() =>
++        expect(mocks.save.mock.calls.at(-1)?.[0].description).toContain(
++          "edited",
++        ),
++      );
++
++      fireEvent.click(
++        screen.getByRole("button", {
++          name: "tasks:detail.description.collapse",
++        }),
++      );
++      await waitFor(() =>
++        expect(
++          container.querySelector(".kaneo-description-collapsed"),
++        ).not.toBeNull(),
++      );
++      expect(mocks.editor).toBe(editor);
++      expect(editor.isDestroyed).toBe(false);
++      expect(container.textContent).toContain("edited");
++
++      fireEvent.click(
++        screen.getByRole("button", {
++          name: "tasks:detail.description.showMore",
++        }),
++      );
++      await waitFor(() =>
++        expect(
++          container.querySelector(".kaneo-description-collapsed"),
++        ).toBeNull(),
++      );
++      expect(mocks.editor).toBe(editor);
++      expect(container.textContent).toContain("edited");
++    } finally {
++      unmount();
++      resizeObserver.restore();
++      coordsAtPos.mockRestore();
++    }
++  });
+ });
+diff --git a/apps/web/src/components/task/task-description.tsx b/apps/web/src/components/task/task-description.tsx
+index d2511d0..ce8e4a4 100644
+--- a/apps/web/src/components/task/task-description.tsx
++++ b/apps/web/src/components/task/task-description.tsx
+@@ -22,6 +22,7 @@ import {
+   Braces,
+   Check,
+   ChevronDown,
++  ChevronUp,
+   Code,
+   Copy,
+   Heading2,
+@@ -42,6 +43,7 @@ import {
+   useCallback,
+   useContext,
+   useEffect,
++  useId,
+   useLayoutEffect,
+   useMemo,
+   useRef,
+@@ -73,6 +75,7 @@ import { toast } from "@/lib/toast";
+ import { uploadTaskImage } from "@/lib/upload-task-image";
+ import { ResizableImage } from "./extensions/resizable-image";
+ import { SHIKI_CODEBLOCK_REFRESH_META } from "./extensions/shiki-code-block";
++import { useDescriptionOverflow } from "./use-description-overflow";
+ import "tippy.js/dist/tippy.css";
+ 
+ type TaskDescriptionProps = {
+@@ -593,6 +596,27 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
+     [getOverlayPosition, handleAssetFileUpload, t, toShikiLanguage],
+   );
+ 
++  const descriptionContentId = useId();
++  const [isDescriptionExpanded, setIsDescriptionExpanded] = useState(false);
++  const isDescriptionOverflowing = useDescriptionOverflow(
++    editor && !editor.isDestroyed ? editor.view.dom : null,
++  );
++  const isDescriptionCollapsed =
++    isDescriptionOverflowing && !isDescriptionExpanded && !isDragActive;
++
++  useEffect(() => {
++    if (!editor || editor.isDestroyed) return;
++    const expand = () => setIsDescriptionExpanded(true);
++    editor.on("focus", expand);
++    return () => {
++      editor.off("focus", expand);
++    };
++  }, [editor]);
++
++  useEffect(() => {
++    if (!editor?.isFocused) setIsDescriptionExpanded(false);
++  }, [taskId, editor]);
++
+   useEffect(() => {
+     if (!editor || !shikiHighlighter) return;
+     editor.view.dispatch(
+@@ -1706,12 +1730,44 @@ export default function TaskDescription({ taskId }: TaskDescriptionProps) {
+       )}
+ 
+       <EditorContent
++        id={descriptionContentId}
+         editor={editor}
+-        className="kaneo-tiptap-content"
++        className={cn(
++          "kaneo-tiptap-content",
++          isDescriptionCollapsed && "kaneo-description-collapsed",
++        )}
+         onMouseMove={handleEditorMouseMove}
+         onMouseLeave={handleEditorMouseLeave}
+       />
+-      {canEdit && (
++      {isDescriptionOverflowing && (
++        <div className="mt-1 flex">
++          <Button
++            type="button"
++            variant="ghost"
++            size="xs"
++            className="text-muted-foreground"
++            aria-expanded={!isDescriptionCollapsed}
++            aria-controls={descriptionContentId}
++            onClick={() => {
++              if (isDescriptionExpanded) editor?.commands.blur();
++              setIsDescriptionExpanded((expanded) => !expanded);
++            }}
++          >
++            {isDescriptionCollapsed ? (
++              <>
++                <ChevronDown />
++                {t("tasks:detail.description.showMore")}
++              </>
++            ) : (
++              <>
++                <ChevronUp />
++                {t("tasks:detail.description.collapse")}
++              </>
++            )}
++          </Button>
++        </div>
++      )}
++      {canEdit && !isDescriptionCollapsed && (
+         <button
+           type="button"
+           className="kaneo-editor-quick-attach"
+diff --git a/apps/web/src/components/task/use-description-overflow.ts b/apps/web/src/components/task/use-description-overflow.ts
+new file mode 100644
+index 0000000..22472ad
+--- /dev/null
++++ b/apps/web/src/components/task/use-description-overflow.ts
+@@ -0,0 +1,31 @@
++import { useLayoutEffect, useState } from "react";
++
++// Roughly ten lines of description text at the editor's line height, plus the
++// space the editor keeps at the bottom for its attach button.
++export const DESCRIPTION_COLLAPSED_HEIGHT = 320;
++
++// The editor keeps its full height while the wrapper clips it, so measuring the
++// editor itself works whether the description is open or closed.
++export function useDescriptionOverflow(element: HTMLElement | null) {
++  const [isOverflowing, setIsOverflowing] = useState(false);
++
++  useLayoutEffect(() => {
++    if (!element) {
++      setIsOverflowing(false);
++      return;
++    }
++
++    const measure = () => {
++      setIsOverflowing(element.scrollHeight > DESCRIPTION_COLLAPSED_HEIGHT);
++    };
++
++    measure();
++    if (typeof ResizeObserver === "undefined") return;
++
++    const observer = new ResizeObserver(measure);
++    observer.observe(element);
++    return () => observer.disconnect();
++  }, [element]);
++
++  return isOverflowing;
++}
+diff --git a/apps/web/src/index.css b/apps/web/src/index.css
+index d7de874..88beb21 100644
+--- a/apps/web/src/index.css
++++ b/apps/web/src/index.css
+@@ -478,6 +478,23 @@ input:-webkit-autofill:active {
+     outline: none;
+   }
+ 
++  /* Long descriptions stop at the same height until they are expanded. The
++     mask fades the cut edge into whichever surface the task view sits on. */
++  .kaneo-description-collapsed {
++    max-height: 20rem;
++    overflow: hidden;
++    -webkit-mask-image: linear-gradient(
++      to bottom,
++      #000 calc(100% - 4rem),
++      transparent
++    );
++    mask-image: linear-gradient(
++      to bottom,
++      #000 calc(100% - 4rem),
++      transparent
++    );
++  }
++
+   .kaneo-tiptap-shell.is-drag-active,
+   .kaneo-comment-editor-shell.is-drag-active {
+     z-index: 90;
+diff --git a/i18n/az-AZ.json b/i18n/az-AZ.json
+index 8509cc1..3c6a4a5 100644
+--- a/i18n/az-AZ.json
++++ b/i18n/az-AZ.json
+@@ -3497,6 +3497,10 @@
+ 				"saving": "Saving…",
+ 				"saveFailed": "Changes could not be saved",
+ 				"retrySave": "Retry"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/da-DK.json b/i18n/da-DK.json
+index ffec8be..0922dac 100644
+--- a/i18n/da-DK.json
++++ b/i18n/da-DK.json
+@@ -3484,6 +3484,10 @@
+ 				"saving": "Gemmer…",
+ 				"saveFailed": "Ændringerne kunne ikke gemmes",
+ 				"retrySave": "Prøv igen"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/de-DE.json b/i18n/de-DE.json
+index 11a7c36..3f6a1ed 100644
+--- a/i18n/de-DE.json
++++ b/i18n/de-DE.json
+@@ -3497,6 +3497,10 @@
+ 				"saving": "Wird gespeichert…",
+ 				"saveFailed": "Speichern fehlgeschlagen",
+ 				"retrySave": "Erneut speichern"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/el-GR.json b/i18n/el-GR.json
+index f3c623d..a8f48e6 100644
+--- a/i18n/el-GR.json
++++ b/i18n/el-GR.json
+@@ -3497,6 +3497,10 @@
+ 				"saving": "Saving…",
+ 				"saveFailed": "Changes could not be saved",
+ 				"retrySave": "Retry"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/en-US.json b/i18n/en-US.json
+index b7fda92..d9e13f6 100644
+--- a/i18n/en-US.json
++++ b/i18n/en-US.json
+@@ -3377,6 +3377,10 @@
+ 			"openInFullPage": "Open in full page",
+ 			"titlePlaceholder": "Click to add a title",
+ 			"addDescription": "Add a description...",
++			"description": {
++				"showMore": "Show more",
++				"collapse": "Collapse"
++			},
+ 			"editor": {
+ 				"ariaLabel": "Task description editor",
+ 				"placeholder": "Write a description...",
+diff --git a/i18n/es-ES.json b/i18n/es-ES.json
+index a4b94d5..417d346 100644
+--- a/i18n/es-ES.json
++++ b/i18n/es-ES.json
+@@ -3551,6 +3551,10 @@
+ 				"saving": "Guardando…",
+ 				"saveFailed": "No se pudieron guardar los cambios",
+ 				"retrySave": "Reintentar"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/fr-FR.json b/i18n/fr-FR.json
+index f078313..6043443 100644
+--- a/i18n/fr-FR.json
++++ b/i18n/fr-FR.json
+@@ -3551,6 +3551,10 @@
+ 				"saving": "Enregistrement…",
+ 				"saveFailed": "Impossible d'enregistrer les modifications",
+ 				"retrySave": "Réessayer"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/hi-IN.json b/i18n/hi-IN.json
+index 9bcdbd7..29da490 100644
+--- a/i18n/hi-IN.json
++++ b/i18n/hi-IN.json
+@@ -3497,6 +3497,10 @@
+ 				"saving": "Saving…",
+ 				"saveFailed": "Changes could not be saved",
+ 				"retrySave": "Retry"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/id-ID.json b/i18n/id-ID.json
+index 03443cd..1507ecf 100644
+--- a/i18n/id-ID.json
++++ b/i18n/id-ID.json
+@@ -3443,6 +3443,10 @@
+ 				"saving": "Saving…",
+ 				"saveFailed": "Changes could not be saved",
+ 				"retrySave": "Retry"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/it-IT.json b/i18n/it-IT.json
+index 063e8d5..cf29e87 100644
+--- a/i18n/it-IT.json
++++ b/i18n/it-IT.json
+@@ -3551,6 +3551,10 @@
+ 				"saving": "Saving…",
+ 				"saveFailed": "Changes could not be saved",
+ 				"retrySave": "Retry"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/ja-JP.json b/i18n/ja-JP.json
+index 9ec8ed6..0079d60 100644
+--- a/i18n/ja-JP.json
++++ b/i18n/ja-JP.json
+@@ -3443,6 +3443,10 @@
+ 				"saving": "Saving…",
+ 				"saveFailed": "Changes could not be saved",
+ 				"retrySave": "Retry"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/ko-KR.json b/i18n/ko-KR.json
+index 42c97a6..b9c25ca 100644
+--- a/i18n/ko-KR.json
++++ b/i18n/ko-KR.json
+@@ -3443,6 +3443,10 @@
+ 				"saving": "저장 중…",
+ 				"saveFailed": "변경 사항을 저장하지 못했습니다.",
+ 				"retrySave": "다시 시도"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/mk-MK.json b/i18n/mk-MK.json
+index 274ce7b..bc89936 100644
+--- a/i18n/mk-MK.json
++++ b/i18n/mk-MK.json
+@@ -3497,6 +3497,10 @@
+ 				"saving": "Saving…",
+ 				"saveFailed": "Changes could not be saved",
+ 				"retrySave": "Retry"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/nl-NL.json b/i18n/nl-NL.json
+index 6d46542..bf5ad92 100644
+--- a/i18n/nl-NL.json
++++ b/i18n/nl-NL.json
+@@ -3497,6 +3497,10 @@
+ 				"saving": "Saving…",
+ 				"saveFailed": "Changes could not be saved",
+ 				"retrySave": "Retry"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/pl-PL.json b/i18n/pl-PL.json
+index 853dbb8..613b36a 100644
+--- a/i18n/pl-PL.json
++++ b/i18n/pl-PL.json
+@@ -3985,7 +3985,11 @@
+ 			"noActivity": "Nie znaleziono aktywności",
+ 			"openInFullPage": "Otwórz na pełnej stronie",
+ 			"subtaskOf": "Podzadanie zadania",
+-			"titlePlaceholder": "Kliknij, aby dodać tytuł"
++			"titlePlaceholder": "Kliknij, aby dodać tytuł",
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
++			}
+ 		},
+ 		"dueDate": {
+ 			"clear": "Wyczyść datę",
+diff --git a/i18n/pt-BR.json b/i18n/pt-BR.json
+index 9d15a62..5b06c47 100644
+--- a/i18n/pt-BR.json
++++ b/i18n/pt-BR.json
+@@ -3551,6 +3551,10 @@
+ 				"saving": "Salvando…",
+ 				"saveFailed": "Não foi possível salvar as alterações",
+ 				"retrySave": "Tentar novamente"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/ru-RU.json b/i18n/ru-RU.json
+index 39e1a7f..e7ada32 100644
+--- a/i18n/ru-RU.json
++++ b/i18n/ru-RU.json
+@@ -3613,6 +3613,10 @@
+ 				"saving": "Сохранение…",
+ 				"saveFailed": "Не удалось сохранить изменения",
+ 				"retrySave": "Повторить"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/tr-TR.json b/i18n/tr-TR.json
+index 5e0f82d..4aa6d30 100644
+--- a/i18n/tr-TR.json
++++ b/i18n/tr-TR.json
+@@ -3497,6 +3497,10 @@
+ 				"saving": "Kaydediliyor…",
+ 				"saveFailed": "Değişiklikler kaydedilemedi",
+ 				"retrySave": "Tekrar dene"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/uk-UA.json b/i18n/uk-UA.json
+index 8507d5c..8d93781 100644
+--- a/i18n/uk-UA.json
++++ b/i18n/uk-UA.json
+@@ -3605,6 +3605,10 @@
+ 				"saving": "Збереження…",
+ 				"saveFailed": "Не вдалося зберегти зміни",
+ 				"retrySave": "Повторити"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/vi-VN.json b/i18n/vi-VN.json
+index 6b85d01..11229c0 100644
+--- a/i18n/vi-VN.json
++++ b/i18n/vi-VN.json
+@@ -3443,6 +3443,10 @@
+ 				"saving": "Saving…",
+ 				"saveFailed": "Changes could not be saved",
+ 				"retrySave": "Retry"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/zh-CN.json b/i18n/zh-CN.json
+index 824cd23..0c7c305 100644
+--- a/i18n/zh-CN.json
++++ b/i18n/zh-CN.json
+@@ -3497,6 +3497,10 @@
+ 				"saving": "正在保存…",
+ 				"saveFailed": "更改保存失败",
+ 				"retrySave": "重试"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+diff --git a/i18n/zh-TW.json b/i18n/zh-TW.json
+index 5adc7f4..afb5ec2 100644
+--- a/i18n/zh-TW.json
++++ b/i18n/zh-TW.json
+@@ -3443,6 +3443,10 @@
+ 				"saving": "儲存中…",
+ 				"saveFailed": "無法儲存變更",
+ 				"retrySave": "重試"
++			},
++			"description": {
++				"collapse": "Collapse",
++				"showMore": "Show more"
+ 			}
+ 		},
+ 		"entity": {
+-- 
+2.39.5 (Apple Git-154)
+

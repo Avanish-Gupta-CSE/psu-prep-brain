@@ -5,3 +5,5 @@ __pycache__/
 .venv/
 tools/pdf-score/node_modules/
 *.log
+
+OpenSource/repos/

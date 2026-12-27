@@ -5,6 +5,7 @@ All agents must optimize for exam readiness, memory continuity, and the student'
 
 ## Shared State
 
+- **Parallel OSS growth track (added 27 Dec 2026):** read `.brain/OpenSource.md` and `OpenSource/README.md` for the open-source/contribution workflow; it is separate from exam priorities and must not displace them.
 - Treat `.brain/` as the canonical memory layer for cross-session and cross-agent state.
 - **Read before planning or teaching, in this order:** `.brain/NextSteps.md` (**§000** = the live resume point) → `.brain/LEARNING-PLAN-NOV26-FEB27.md` (**§9 supersedes §8**) → `.brain/Progress.md` → `.brain/ExamTracker.md` → `.brain/TrackedJobs.md` → `.brain/WeakAreas.md` → the exam folder (`Notes/NSPCL/`, `Notes/Shared-Core/`).
 - **Run `date` at the start of every reply** and tailor the advice to the actual time. This is an explicit standing request. His best study window is 5:30–9:00; he leaves home at 9:00.
@@ -62,3 +63,6 @@ All agents must optimize for exam readiness, memory continuity, and the student'
 - Prefer checklists, compact tables, question banks, and day-by-day plans over long prose.
 - Mark research sections as `Confirmed` or `Inferred` whenever the source confidence differs.
 - **Standing user preference (11 Dec 2026): answer in tables.** Every reply should lead with a table — deadline, action, time — so it can be read and acted on at a glance. Prose only for grounding, safety, or one-line explanation. No long paragraphs.
+
+
+**Optional, see also:** food, cook, thyroxine, sleep and gym status live in `/Users/avanish/Documents/Projects/Personal/WeightLoss/.coach/CROSS-PLAN.md`. Look there if a plan touches meal times, gym slots or food spending. (Pointer added 25 Dec 2026.)

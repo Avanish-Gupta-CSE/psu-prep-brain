@@ -1,0 +1,1734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Open Source Scrum Board — Avanish</title>
+<style>
+:root{--bg:#0d1016;--panel:#141923;--card:#1a2130;--card2:#161c28;--border:#283042;--text:#e8edf7;--muted:#8e99b3;--accent:#42b983;--blue:#4aa8ff;--amber:#f5a623;--red:#ff5d5d;--violet:#a58bff;--cyan:#39c6d6}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Segoe UI,Roboto,Helvetica,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.45;min-height:100vh}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+button{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:20;background:rgba(13,16,22,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);padding:12px 18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+.brand h1{font-size:18px;letter-spacing:.01em}
+.brand h1 span{color:var(--accent)}
+.brand .sub{font-size:11px;color:var(--muted);margin-top:1px}
+.head-badges{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.badge{font-size:11px;padding:4px 10px;border-radius:999px;border:1px solid var(--border);background:var(--panel);color:var(--muted);white-space:nowrap}
+.badge.live{color:var(--accent);border-color:rgba(66,185,131,.55)}
+.badge.warn{color:var(--amber);border-color:rgba(245,166,35,.55)}
+.wrap{max-width:1640px;margin:0 auto;padding:16px 18px 28px}
+.card-surface{background:var(--panel);border:1px solid var(--border);border-radius:14px;padding:14px}
+.hero{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:stretch;margin-bottom:12px}
+.hero-main{flex:1 1 480px;min-width:0}
+.eyebrow{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.hero h2{font-size:22px;margin-bottom:4px}
+.hero .goal{font-size:13px;color:#c7d0e2;max-width:780px}
+.sprint-meta{display:flex;flex-wrap:wrap;gap:10px;font-size:11px;color:var(--muted);margin-top:8px}
+.sprint-meta b{color:var(--text)}
+.progress{height:9px;background:#0b0e14;border:1px solid var(--border);border-radius:999px;overflow:hidden;margin-top:10px}
+.progress>div{height:100%;background:linear-gradient(90deg,var(--accent),var(--blue));width:0;transition:width .3s}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(92px,1fr));gap:8px;flex:0 1 470px;align-content:center}
+.kpi{background:var(--card2);border:1px solid var(--border);border-radius:10px;padding:10px 12px;text-align:center}
+.kpi b{font-size:20px;display:block;line-height:1.15;font-variant-numeric:tabular-nums}
+.kpi span{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.kpi.wip b{color:var(--amber)}.kpi.ready b{color:var(--accent)}.kpi.pr b{color:var(--violet)}.kpi.done b{color:var(--blue)}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin:12px 0 10px}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select,input[type=text],input[type=url],textarea{background:var(--card2);border:1px solid var(--border);border-radius:8px;color:var(--text);padding:7px 10px;font:inherit;font-size:12px;outline:none}
+select:focus,input:focus,textarea:focus{border-color:var(--blue)}
+#search{width:230px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font-size:12px;padding:7px 11px;border-radius:8px;border:1px solid var(--border);background:var(--card);color:var(--text);cursor:pointer;white-space:nowrap}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent);color:#07130d;border-color:var(--accent);font-weight:700}
+.btn.ghost{background:transparent}
+.btn.danger{color:var(--red);border-color:rgba(255,93,93,.5)}
+.board{display:grid;grid-template-columns:repeat(6,minmax(245px,1fr));gap:12px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity}
+.col{background:var(--panel);border:1px solid var(--border);border-radius:12px;display:flex;flex-direction:column;min-height:260px;scroll-snap-align:start}
+.col.drag-over{border-color:var(--blue);background:#172130}
+.col-head{padding:10px 12px 8px;border-bottom:1px solid var(--border);display:flex;align-items:baseline;gap:6px;justify-content:space-between}
+.col-head .name{font-size:12px;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.col-head .cnt{font-size:11px;color:var(--muted);background:#0d121b;border:1px solid var(--border);border-radius:999px;padding:1px 7px;font-variant-numeric:tabular-nums}
+.col-head .cnt.over{color:var(--red);border-color:rgba(255,93,93,.55)}
+.col-hint{font-size:10px;color:var(--muted);padding:5px 12px 0;min-height:21px}
+.col-body{padding:8px;display:flex;flex-direction:column;gap:8px;flex:1}
+.col[data-status=ready] .col-head .name{color:var(--accent)}
+.col[data-status=in_progress] .col-head .name{color:var(--amber)}
+.col[data-status=pr_open] .col-head .name{color:var(--violet)}
+.col[data-status=done] .col-head .name{color:#7fd1ac}
+.card{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:9px 10px 8px;cursor:grab}
+.card:hover{border-color:#3a4762}
+.card.dragging{opacity:.45}
+.card.blocked{border-left:3px solid var(--amber)}
+.card.is-done{opacity:.78}
+.card-top{display:flex;gap:5px;align-items:center;margin-bottom:5px;flex-wrap:wrap}
+.cid{font-size:10px;color:var(--muted);font-variant-numeric:tabular-nums;letter-spacing:.04em}
+.pill{font-size:9px;line-height:1.5;padding:1px 6px;border-radius:999px;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.pill.p0{color:var(--red);border-color:rgba(255,93,93,.5)}
+.pill.p1{color:var(--amber);border-color:rgba(245,166,35,.5)}
+.pill.p2{color:var(--blue);border-color:rgba(74,168,255,.5)}
+.pill.p3{color:var(--muted)}
+.pill.size{color:var(--cyan);border-color:rgba(57,198,214,.45)}
+.pill.blocked{color:var(--amber);border-color:rgba(245,166,35,.5)}
+.card h3{font-size:12.5px;font-weight:600;line-height:1.35;margin-bottom:6px}
+.card h3 a{color:var(--text)}
+.card h3 a:hover{color:var(--blue)}
+.tags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:6px}
+.tag{font-size:9.5px;padding:1px 6px;border-radius:4px;background:#0f1520;border:1px solid var(--border);color:var(--muted);white-space:nowrap}
+.tag.project{color:#b9c7df;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.tag.t-docs{color:var(--blue)}
+.tag.t-test{color:var(--accent)}
+.tag.t-bug{color:var(--red)}
+.tag.t-feature{color:var(--violet)}
+.tag.t-review{color:var(--amber)}
+.tag.t-learning{color:var(--cyan)}
+.next{font-size:11px;color:#c2ccde;margin:4px 0 6px;overflow-wrap:anywhere}
+.next span{font-size:9px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin-right:4px}
+.skills{display:flex;flex-wrap:wrap;gap:3px;margin-bottom:6px}
+.skill{font-size:9px;color:#9fb0cc;background:#101722;border:1px dashed #2c384d;border-radius:4px;padding:0 4px}
+.card-foot{display:flex;align-items:center;gap:5px;border-top:1px solid rgba(255,255,255,.05);padding-top:6px;margin-top:2px}
+.sprint-tag{font-size:9px;color:var(--muted);border:1px solid var(--border);border-radius:4px;padding:1px 5px}
+.ev{font-size:9px;color:var(--accent);cursor:help}
+.acts{margin-left:auto;display:flex;gap:3px}
+.acts button{background:transparent;border:1px solid transparent;border-radius:5px;color:#93a0b8;font-size:11px;line-height:1;padding:3px 4px;cursor:pointer}
+.acts button:hover{border-color:var(--border);color:var(--text);background:#0f1520}
+.empty{font-size:11px;color:var(--muted);border:1px dashed var(--border);border-radius:8px;padding:12px 8px;text-align:center}
+.empty button{background:none;border:none;color:var(--blue);cursor:pointer;font-size:11px;padding:0}
+.guide{margin-top:14px;display:grid;grid-template-columns:1fr;gap:14px}
+@media(min-width:980px){.guide{grid-template-columns:1.05fr .95fr}}
+.guide h2{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.guide p,.guide li{font-size:12px;color:#c2ccde}
+.guide ul{padding-left:17px;display:grid;gap:5px}
+.guide .links{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.guide .links a{font-size:11px;border:1px solid var(--border);border-radius:6px;padding:4px 8px;background:var(--card2);color:#bcd0ef}
+.guide .links a:hover{border-color:var(--blue);text-decoration:none}
+.legend{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px;align-items:center}
+.legend .pill{font-size:9px}
+footer{padding:16px 18px 26px;text-align:center;color:var(--muted);font-size:11px}
+dialog{background:var(--panel);color:var(--text);border:1px solid var(--border);border-radius:14px;padding:0;width:min(640px,94vw);max-height:92vh}
+dialog::backdrop{background:rgba(0,0,0,.62)}
+.dlg-head{padding:14px 16px 10px;border-bottom:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:8px}
+.dlg-head h2{font-size:15px}
+.dlg-body{padding:12px 16px;display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow-y:auto;max-height:66vh}
+.field{display:flex;flex-direction:column;gap:3px;font-size:11px;color:var(--muted)}
+.field.wide{grid-column:1/-1}
+.field input,.field select,.field textarea{width:100%}
+.field textarea{min-height:54px;resize:vertical}
+.field input[type=checkbox]{width:auto}
+.check{flex-direction:row;align-items:center;gap:6px;color:#c2ccde}
+.dlg-foot{padding:10px 16px 14px;border-top:1px solid var(--border);display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dlg-foot .spacer{flex:1}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:#101a27;border:1px solid var(--accent);color:var(--text);border-radius:10px;padding:9px 14px;font-size:12px;z-index:50;opacity:0;pointer-events:none;transition:.22s;max-width:90vw}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media(max-width:720px){
+  .board{grid-template-columns:repeat(6,minmax(82vw,1fr));scroll-snap-type:x mandatory}
+  .kpis{grid-template-columns:repeat(4,1fr);flex-basis:100%}
+  #search{width:170px}
+  .dlg-body{grid-template-columns:1fr}
+  .hero h2{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <h1>🛠️ Open Source <span>Scrum Board</span></h1>
+    <div class="sub">Avanish · UCO Bank DIT · keep the edge, give back · ~5 focused hours/week</div>
+  </div>
+  <div class="head-badges">
+    <span class="badge live" id="sprintBadge">—</span>
+    <span class="badge" id="todayBadge">—</span>
+    <span class="badge" id="saveState">saved locally</span>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="hero card-surface">
+    <div class="hero-main">
+      <div class="eyebrow">Current sprint</div>
+      <h2 id="sprintTitle">—</h2>
+      <p class="goal" id="sprintGoal">—</p>
+      <div class="sprint-meta">
+        <span id="sprintDates">—</span>
+        <span id="sprintDays">—</span>
+        <span>Board: <b id="sprintCounts">—</b></span>
+      </div>
+      <div class="progress"><div id="sprintBar"></div></div>
+    </div>
+    <div class="kpis">
+      <div class="kpi wip"><b id="kpiWip">0</b><span>WIP</span></div>
+      <div class="kpi ready"><b id="kpiReady">0</b><span>Ready</span></div>
+      <div class="kpi pr"><b id="kpiPr">0</b><span>PR open</span></div>
+      <div class="kpi done"><b id="kpiDone">0</b><span>Done</span></div>
+    </div>
+  </section>
+
+  <div class="toolbar">
+    <div class="filters">
+      <select id="sprintFilter" aria-label="Filter by sprint"></select>
+      <input id="search" type="text" placeholder="Search cards / skills…" aria-label="Search cards">
+    </div>
+    <div class="actions">
+      <button class="btn primary" id="addBtn" type="button">＋ New card</button>
+      <button class="btn" id="exportBtn" type="button">⬇ Export JSON</button>
+      <button class="btn" id="importBtn" type="button">⬆ Import JSON</button>
+      <input type="file" id="importFile" accept=".json,application/json" style="display:none">
+      <button class="btn ghost" id="resetBtn" type="button">Reset to board.json</button>
+    </div>
+  </div>
+
+  <main class="board" id="board" aria-label="Scrum board"></main>
+
+  <section class="guide card-surface">
+    <div>
+      <h2>How to use this board</h2>
+      <ul>
+        <li><b>Drag a card</b> between columns, or use <b>◀ ▶</b> on the card. <b>✎</b> edits it, <b>⛔</b> flags it blocked. On a phone, scroll the columns sideways.</li>
+        <li><b>WIP limit:</b> at most 1 card in <i>In Progress</i> and 1 in <i>PR Open</i> per sprint. Finish or park before starting the next thing.</li>
+        <li><b>Ready</b> means the Definition of Ready is met (see the contribution OS). Don’t move a card to Ready just because the issue sounds fun.</li>
+        <li><b>Work is saved in this browser</b> (localStorage). To sync or back up: <b>Export JSON</b> → save as <code>OpenSource/board.json</code> → run <code>python3 OpenSource/build_board.py</code> → commit. Import merges by card id.</li>
+        <li><b>Data-first:</b> <code>OpenSource/board.json</code> is the source of truth. This page just renders it and keeps your working state.</li>
+      </ul>
+      <div class="links" id="docLinks"></div>
+    </div>
+    <div>
+      <h2>Card legend</h2>
+      <div class="legend">
+        <span class="pill p0">P0</span><span class="pill p1">P1</span><span class="pill p2">P2</span><span class="pill p3">P3</span>
+        <span class="pill size">S ≤2h</span><span class="pill size">M 2–4h</span><span class="pill size">L 4–8h</span>
+      </div>
+      <div class="legend">
+        <span class="tag t-docs">Docs</span><span class="tag t-test">Test</span><span class="tag t-bug">Bug</span><span class="tag t-feature">Feature</span><span class="tag t-review">Review</span><span class="tag t-learning">Learning</span>
+      </div>
+      <p style="margin-top:10px;color:var(--muted);font-size:11px">Issue URLs are verified open on the date shown in the card’s evidence (when present). Re-check before you claim — issues get fixed or assigned. Never use office code, data, credentials, or internal docs here.</p>
+      <p style="margin-top:8px;color:var(--muted);font-size:11px"><b>Board columns:</b> Backlog → Scouted → Ready → In Progress → PR Open → Done.</p>
+    </div>
+  </section>
+</div>
+
+<footer>
+  Built 22 Dec 2026 · <a href="https://github.com/Avanish-Gupta-CSE/psu-prep-brain">psu-prep-brain</a> ·
+  <a href="https://avanish-gupta-cse.github.io/psu-prep-brain/opensource/">hosted board</a> ·
+  state is local to this browser · export → commit to keep it.
+</footer>
+
+<dialog id="cardDialog">
+  <form id="cardForm">
+    <div class="dlg-head">
+      <h2 id="dlgTitle">New card</h2>
+      <button class="btn ghost" type="button" id="dlgClose" aria-label="Close">✕</button>
+    </div>
+    <div class="dlg-body">
+      <label class="field wide">Title *<input type="text" id="f-title" required maxlength="180"></label>
+      <label class="field">Project<input type="text" id="f-project" maxlength="80" placeholder="e.g. OpenTelemetry"></label>
+      <label class="field">Repo<input type="text" id="f-repo" maxlength="120" placeholder="owner/repo"></label>
+      <label class="field wide">Issue URL<input type="url" id="f-issue" maxlength="500" placeholder="https://github.com/owner/repo/issues/123"></label>
+      <label class="field">Type<select id="f-type">
+        <option value="docs">docs</option><option value="test">test</option><option value="bug">bug</option>
+        <option value="feature">feature</option><option value="review">review</option><option value="learning">learning</option>
+      </select></label>
+      <label class="field">Size<select id="f-size"><option value="S">S — ≤2h</option><option value="M">M — 2–4h</option><option value="L">L — 4–8h</option></select></label>
+      <label class="field">Priority<select id="f-priority"><option value="P0">P0 — do first</option><option value="P1">P1</option><option value="P2">P2</option><option value="P3">P3</option></select></label>
+      <label class="field">Sprint<select id="f-sprint"></select></label>
+      <label class="field">Status<select id="f-status"></select></label>
+      <label class="field">Owner<select id="f-owner"><option value="you">you</option><option value="agent">agent</option></select></label>
+      <label class="field">Skills (comma separated)<input type="text" id="f-skills" maxlength="200" placeholder="Java, Spring Boot, SQL"></label>
+      <label class="field wide">Next action<input type="text" id="f-next" maxlength="300" placeholder="The very next physical step"></label>
+      <label class="field wide">Notes<textarea id="f-notes" maxlength="1200" placeholder="Scope, links, blockers…"></textarea></label>
+      <label class="field wide">Evidence<textarea id="f-evidence" maxlength="600" placeholder="e.g. issue open + unassigned, checked 22 Dec 2026 via GitHub API"></textarea></label>
+      <label class="field check wide"><input type="checkbox" id="f-blocked"> Blocked (flag only — add the reason in Notes / Next action)</label>
+    </div>
+    <div class="dlg-foot">
+      <button class="btn danger" type="button" id="dlgDelete" style="display:none">Delete card</button>
+      <span class="spacer"></span>
+      <button class="btn ghost" type="button" id="dlgCancel">Cancel</button>
+      <button class="btn primary" type="submit" id="dlgSave">Save card</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast"></div>
+
+<script>
+/*__BOARD_DATA_START__*/
+const DEFAULT_BOARD = {
+  "meta": {
+    "title": "Open Source Contribution — Personal Scrum Board",
+    "owner": "Avanish Kumar Gupta",
+    "created": "2026-12-22",
+    "timezone": "Asia/Kolkata",
+    "cadence": "2-week sprints · ~5 focused hours/week",
+    "source_of_truth": "OpenSource/board.json",
+    "built_by": "OpenSource/build_board.py",
+    "how_to_update": "Edit cards in docs/opensource/index.html (or import JSON), Export JSON → save as OpenSource/board.json → run python3 OpenSource/build_board.py → commit.",
+    "docs": {
+      "hub": "OpenSource/README.md",
+      "shortlist": "OpenSource/PROJECT-SHORTLIST.md",
+      "operating_manual": "OpenSource/CONTRIBUTION-OS.md",
+      "open_prs": "OpenSource/OPEN-PRS.md",
+      "sprint_1": "OpenSource/SPRINT-01.md",
+      "skill_log": "OpenSource/SKILL-LOG.md",
+      "availability_check": "OpenSource/research/AVAILABILITY-CHECK.md",
+      "stack_match": "OpenSource/STACK-MATCH.md"
+    },
+    "updated": "2026-12-25"
+  },
+  "sprints": [
+    {
+      "id": "S0",
+      "name": "Sprint 0 — Audit & choose",
+      "start": "2026-12-22",
+      "end": "2026-12-28",
+      "goal": "Audit the 6 open PRs, pick one grow lane + one backup, and revive the closest PR (#39643) to a maintainer response."
+    },
+    {
+      "id": "S1",
+      "name": "Sprint 1 — Revive & land",
+      "start": "2026-12-29",
+      "end": "2027-01-11",
+      "goal": "Land at least one revived PR from the open queue, and claim ONE verified-free issue (ClickStack #4027/#4016, Moto #10710, or Spring Modulith #1048)."
+    },
+    {
+      "id": "S2",
+      "name": "Sprint 2 — Grow the lane",
+      "start": "2027-01-12",
+      "end": "2027-01-25",
+      "goal": "Land the first grow-lane PR, add one backup contribution, write the retro + skill log."
+    },
+    {
+      "id": "S3",
+      "name": "Sprint 3 — Retro decides",
+      "start": "2027-01-26",
+      "end": "2027-02-08",
+      "goal": "Provisional. On 25 Jan decide: stay in the primary repo (default) unless it has gone cold."
+    }
+  ],
+  "columns": [
+    {
+      "id": "backlog",
+      "name": "Backlog",
+      "hint": "Idea or lead — not verified yet"
+    },
+    {
+      "id": "scouted",
+      "name": "Scouted",
+      "hint": "Verified — human triage next"
+    },
+    {
+      "id": "ready",
+      "name": "Ready",
+      "hint": "DoR met — pick at most one"
+    },
+    {
+      "id": "in_progress",
+      "name": "In Progress",
+      "hint": "WIP limit 1 · claim posted + branch"
+    },
+    {
+      "id": "pr_open",
+      "name": "PR Open",
+      "hint": "WIP limit 1 · CI + review follow-up"
+    },
+    {
+      "id": "done",
+      "name": "Done",
+      "hint": "Merged or closed with a reason"
+    }
+  ],
+  "cards": [
+    {
+      "id": "oss-001",
+      "title": "Audit the 6 open PRs — mergeability, CI, last human review",
+      "project": "Portfolio",
+      "repo": "",
+      "issue_url": "",
+      "type": "learning",
+      "size": "S",
+      "skill_tags": [
+        "git",
+        "github",
+        "triage"
+      ],
+      "status": "ready",
+      "priority": "P0",
+      "sprint": "S0",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Open each PR in OPEN-PRS.md; record mergeable state, CI result, last human comment and next step in notes.",
+      "notes": "Sprint 0 gate — do this before touching any code. Snapshot + per-PR detail: OpenSource/OPEN-PRS.md. GitHub API token is expired; use the web UI or re-auth gh.",
+      "evidence": "Audited 22 Dec 2026: 4 Rocket.Chat PRs + 2 JSON Schema PRs open; no human maintainer review yet; OpenSource/OPEN-PRS.md has the audit table.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-002",
+      "title": "Rocket.Chat #39643 — resolve review thread, rebase, get a maintainer response",
+      "project": "Rocket.Chat",
+      "repo": "RocketChat/Rocket.Chat",
+      "issue_url": "https://github.com/RocketChat/Rocket.Chat/pull/39643",
+      "type": "bug",
+      "size": "S",
+      "skill_tags": [
+        "typescript",
+        "react",
+        "testing",
+        "github"
+      ],
+      "status": "ready",
+      "priority": "P0",
+      "sprint": "S0",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Check mergeability + CI; rebase branch fix/issue-39521-missing-error-state-tables on upstream/develop; run the admin-table tests; post one concise status comment.",
+      "notes": "Closest to done: CLAassistant says all committers signed 2 Dec 2026; the cubic inline comment was addressed in your 15 Mar reply — verify the thread is resolved. Do not open a new PR for this.",
+      "evidence": "Open 22 Dec 2026 · 2 commits · 3 files +30/−6 · CLA signed 2 Dec 2026 · 1 inline bot review (addressed) · mergeability unknown · no human review yet.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-003",
+      "title": "Rocket.Chat #39642 — rebase SectionBlock fix + narrow tests",
+      "project": "Rocket.Chat",
+      "repo": "RocketChat/Rocket.Chat",
+      "issue_url": "https://github.com/RocketChat/Rocket.Chat/pull/39642",
+      "type": "bug",
+      "size": "S",
+      "skill_tags": [
+        "typescript",
+        "react",
+        "testing"
+      ],
+      "status": "scouted",
+      "priority": "P1",
+      "sprint": "S0",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Fetch upstream develop; rebase fix/issue-39493-sectionblock-missing-context; run the fuselage-ui-kit test for SectionBlock; post a short status comment.",
+      "notes": "Easiest diff in the queue: +7/−2, 2 files. Bot-only activity so far.",
+      "evidence": "Open 22 Dec 2026 · 1 commit · 2 files +7/−2 · mergeability unknown · no human review yet.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-004",
+      "title": "Rocket.Chat #39644 — rebase Escape-key fix + verify on current develop",
+      "project": "Rocket.Chat",
+      "repo": "RocketChat/Rocket.Chat",
+      "issue_url": "https://github.com/RocketChat/Rocket.Chat/pull/39644",
+      "type": "bug",
+      "size": "S",
+      "skill_tags": [
+        "typescript",
+        "react",
+        "testing"
+      ],
+      "status": "scouted",
+      "priority": "P1",
+      "sprint": "S0",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Rebase fix/issue-39462-escape-key-search; reproduce before/after in the Navbar search; run the related test; post a short status comment.",
+      "notes": "Check the tinykeys handler still exists in the same form on current develop before rebasing.",
+      "evidence": "Open 22 Dec 2026 · 1 commit · 2 files +9/−1 · mergeability unknown · no human review yet.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-005",
+      "title": "Rocket.Chat #39641 — rebase moderation type fix + typecheck",
+      "project": "Rocket.Chat",
+      "repo": "RocketChat/Rocket.Chat",
+      "issue_url": "https://github.com/RocketChat/Rocket.Chat/pull/39641",
+      "type": "bug",
+      "size": "S",
+      "skill_tags": [
+        "typescript",
+        "types",
+        "testing"
+      ],
+      "status": "scouted",
+      "priority": "P1",
+      "sprint": "S0",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Rebase fix/issue-39551-moderation-audit-ts-type; run typecheck for core-typings + the moderation API; post a short status comment.",
+      "notes": "Touches 4 files (+9/−52) — check the workaround removal still matches current API.",
+      "evidence": "Open 22 Dec 2026 · 1 commit · 4 files +9/−52 · mergeability unknown · no human review yet.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-006",
+      "title": "JSON Schema tour #210 — one final nudge; park if silent",
+      "project": "JSON Schema Tour",
+      "repo": "json-schema-org/tour",
+      "issue_url": "https://github.com/json-schema-org/tour/pull/210",
+      "type": "docs",
+      "size": "S",
+      "skill_tags": [
+        "typescript",
+        "docs",
+        "json-schema"
+      ],
+      "status": "scouted",
+      "priority": "P1",
+      "sprint": "S0",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Confirm it is still mergeable on current main; if clean, post ONE short nudge (maintainer ping per CONTRIBUTING). No reply by end of S1 → park.",
+      "notes": "Reviewer jdesrosiers said the revised wording looks better and explicitly left the rest to the maintainers. No code work left.",
+      "evidence": "Open 22 Dec 2026 · mergeable: clean · 2 commits, 2 files +134 · review addressed · last bump 15 Mar 2026.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-007",
+      "title": "JSON Schema website #2171 — fix PR template field, rebase, bump once",
+      "project": "JSON Schema Website",
+      "repo": "json-schema-org/website",
+      "issue_url": "https://github.com/json-schema-org/website/pull/2171",
+      "type": "bug",
+      "size": "S",
+      "skill_tags": [
+        "typescript",
+        "react",
+        "forms",
+        "testing"
+      ],
+      "status": "scouted",
+      "priority": "P1",
+      "sprint": "S0",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Update the PR description to include the 'kind of change' field per the bot comment; rebase on main; run the website tests; one polite bump.",
+      "notes": "No human review yet. The automated template check flagged a missing kind-of-change description on 27 Jan 2026 — fix that first.",
+      "evidence": "Open 22 Dec 2026 · 1 commit · 2 files +76/−3 · no human review · template bot flagged missing kind-of-change · mergeability unknown.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-008",
+      "title": "Pick one grow lane + one backup, with ONE verified-free issue",
+      "project": "Portfolio",
+      "repo": "",
+      "issue_url": "",
+      "type": "learning",
+      "size": "S",
+      "skill_tags": [
+        "strategy",
+        "github"
+      ],
+      "status": "done",
+      "priority": "P1",
+      "sprint": "S0",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Read STACK-MATCH.md (specific ask: TS+React+Node+SQL+Docker+logs+CI+cloud) and PROJECT-SHORTLIST.md §2; choose primary + backup; pick ONE verified-free issue (default: ClickStack #4027/#4016; Knex fallback: Ghost #33737).",
+      "notes": "Superceded 25 Dec by STACK-MATCH: ClickStack chosen; see oss-030/oss-031. Ghost is the Knex-exact fallback (oss-033).",
+      "evidence": "STACK-MATCH.md built 25 Dec 2026 from verified repo files + claim-check; ClickStack #4027/#4016 and Ghost #33737 confirmed OPEN, unassigned, 0 comments, no linked PR.",
+      "created": "2026-12-22",
+      "updated": "2026-12-25",
+      "completed": "2026-12-25"
+    },
+    {
+      "id": "oss-009",
+      "title": "Read CONTRIBUTING + CLA/DCO + AI policy for the chosen grow repo",
+      "project": "New grow lane",
+      "repo": "",
+      "issue_url": "",
+      "type": "learning",
+      "size": "S",
+      "skill_tags": [
+        "git",
+        "licensing"
+      ],
+      "status": "scouted",
+      "priority": "P2",
+      "sprint": "S0",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Open the chosen grow repo’s CONTRIBUTING.md, LICENSE, CODE_OF_CONDUCT.md + AI policy; note CLA/DCO and test/lint commands in notes.",
+      "notes": "Fill only after oss-008. Never sign a CLA for UCO Bank; personal identity, personal time, personal devices only.",
+      "evidence": "Guardrails: OpenSource/CONTRIBUTION-OS.md §8–§9.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-010",
+      "title": "Testcontainers #8797 — getR2dbcUrl helper + tests",
+      "project": "Testcontainers Java",
+      "repo": "testcontainers/testcontainers-java",
+      "issue_url": "https://github.com/testcontainers/testcontainers-java/issues/8797",
+      "type": "feature",
+      "size": "M",
+      "skill_tags": [
+        "java",
+        "docker",
+        "jdbc",
+        "testing"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Read the 15-comment thread + docs/contributing.md; comment to claim; add getR2dbcUrl + JUnit tests; run ./gradlew spotlessApply and the targeted module tests.",
+      "notes": "CLAIMED 22 Dec: 5 open linked PRs (11252, 11364, 11571, 11842, 11969) — do NOT take. Watch for fresh GFI; Testcontainers 7 raw GFI, effectively 0 clean today. | Previous note: DEFAULT GROW LANE. GFI, unassigned, updated 23 Sep 2026 (created Jun 2024); 7 open GFI; MIT; Docker + Gradle. Check no one claimed since 22 Dec before commenting.",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, label good first issue; repo active 19 Dec; 7 open GFI.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-011",
+      "title": "Checkstyle #21417 — replace multi-line string concatenations with text blocks",
+      "project": "Checkstyle",
+      "repo": "checkstyle/checkstyle",
+      "issue_url": "https://github.com/checkstyle/checkstyle/issues/21417",
+      "type": "feature",
+      "size": "M",
+      "skill_tags": [
+        "java",
+        "static-analysis",
+        "refactoring"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Read the latest 92-comment thread for agreed scope; comment to claim; make the text-block replacements; run targeted checkstyle tests.",
+      "notes": "NOT A STARTER: 92 comments; merged linked PR #22160; many file-slice claims (22 Dec). Do NOT take. Use oss-028 (approved scan) for a warm Java item. | Previous note: WARM LANE: 3 checkstyle PRs already merged. Labels approved + good first issue, unassigned, updated 22 Dec 2026. 92 comments — follow the latest maintainer guidance.",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, labels approved + good first issue + miscellaneous; updated 22 Dec 2026; 1 open GFI.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-012",
+      "title": "Backstage #35281 — EntityPicker onBlur bug (grow-lane alternative)",
+      "project": "Backstage",
+      "repo": "backstage/backstage",
+      "issue_url": "https://github.com/backstage/backstage/issues/35281",
+      "type": "bug",
+      "size": "M",
+      "skill_tags": [
+        "typescript",
+        "react",
+        "node",
+        "testing"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Read the issue + 11 comments; comment your plan; set up Node 24 + Yarn 4; add a regression test + changeset; sign commits (DCO).",
+      "notes": "CLAIMED: linked open PR #37804. Backstage 32 raw GFI → only 2 unclaimed, both docs/community (#13402, #31749) — read the thread first. | Previous note: MODERN-STACK ALTERNATIVE: 32 open GFI; Apache-2.0 + DCO; priority:contrib-needed. Big monorepo; Node 24/Yarn 4 setup. 11 comments — read first.",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, good first issue + priority:contrib-needed + type:bug; updated 8 Dec 2026; 32 open GFI.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-013",
+      "title": "Micrometer #6404 — remove @NullUnmarked workaround (NullAway)",
+      "project": "Micrometer",
+      "repo": "micrometer-metrics/micrometer",
+      "issue_url": "https://github.com/micrometer-metrics/micrometer/issues/6404",
+      "type": "feature",
+      "size": "S",
+      "skill_tags": [
+        "java",
+        "static-analysis",
+        "observability"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Read issue; comment to claim; remove the workaround; run ./gradlew check with NullAway.",
+      "notes": "CLAIMED in comments (Mar 2026). Other top Micrometer picks claimed/PRs (#1784 claimed 22 Dec; #4982/#3150/#5469/#6502/#1252/#1700 claimed) — watch, do not take. | Previous note: OBSERVABILITY ALTERNATIVE: Datadog + CloudWatch + Spring Boot overlap; 26 open help wanted, no GFI. Longer plays: #1784 CloudWatch, #3911 Datadog.",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, help wanted; updated 15 Dec 2026; repo active 21 Dec; 26 open help wanted.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-014",
+      "title": "OpenSearch #22918 — docs: getting-started guide for pluggable data format",
+      "project": "OpenSearch",
+      "repo": "opensearch-project/OpenSearch",
+      "issue_url": "https://github.com/opensearch-project/OpenSearch/issues/22918",
+      "type": "docs",
+      "size": "S",
+      "skill_tags": [
+        "java",
+        "opensearch",
+        "docs"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Comment to claim; read the pluggable data format sandbox docs; draft the getting-started guide; run the docs build; DCO sign-off.",
+      "notes": "CLAIMED: 2 linked open PRs (#22920, #23192). OpenSearch 69 raw GFI, 8 after -linked:pr, checked 5 all claimed in comments. | Previous note: DEPTH ALTERNATIVE: 69 open GFI; Apache-2.0 + DCO; large Gradle repo. Zero comments on this issue — clean docs entry. Then #23819 or #23777.",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, good first issue + documentation; updated 2 Sep 2026; 69 open GFI.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-015",
+      "title": "Sprint 2 planning — retro, skill log, next goal",
+      "project": "Portfolio",
+      "repo": "",
+      "issue_url": "",
+      "type": "learning",
+      "size": "S",
+      "skill_tags": [
+        "retro",
+        "planning"
+      ],
+      "status": "ready",
+      "priority": "P2",
+      "sprint": "S2",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Move done cards; add SKILL-LOG rows with merged PR links; review WIP; set the S2 goal (one PR).",
+      "notes": "Use the Chronicler prompt in CONTRIBUTION-OS §6.4; the human applies changes. Only merged work goes in the skill log.",
+      "evidence": "Process: CONTRIBUTION-OS §2, §11–§13; SKILL-LOG.md.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-016",
+      "title": "Scout the backup repo + refresh grow-lane issue states (read-only)",
+      "project": "Portfolio",
+      "repo": "",
+      "issue_url": "",
+      "type": "learning",
+      "size": "S",
+      "skill_tags": [
+        "scout",
+        "github"
+      ],
+      "status": "scouted",
+      "priority": "P2",
+      "sprint": "S2",
+      "owner": "agent",
+      "blocked": false,
+      "next_action": "Run oss-scout on the backup repo + grow repo with the strict filter; verify open/unassigned/no linked PR/no claim comment; return ≤5 cards.",
+      "notes": "Strict filter: is:issue is:open no:assignee -linked:pr label:\"...\" sort=created; then OPEN each page and read comments. See research/AVAILABILITY-CHECK.md. Agents never comment, claim or push.",
+      "evidence": "Scout protocol: CONTRIBUTION-OS §6.1.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-017",
+      "title": "Second Testcontainers PR: #1537 — Hikari data-source-properties",
+      "project": "Testcontainers Java",
+      "repo": "testcontainers/testcontainers-java",
+      "issue_url": "https://github.com/testcontainers/testcontainers-java/issues/1537",
+      "type": "feature",
+      "size": "M",
+      "skill_tags": [
+        "java",
+        "docker",
+        "jdbc",
+        "hikari"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Only if #8797 is merged/settled; re-check unassigned; read the long thread; add support + tests; ./gradlew check.",
+      "notes": "CLAIMED: 2 linked open PRs (#11773, #11947) — do not take. | Previous note: Second contribution in the same repo builds context (7 GFI; updated 2 Dec 2026; created 2019 — long thread). If your grow lane differs, replace with a fresh GFI from Scout.",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, good first issue + type/feature; updated 2 Dec 2026.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-018",
+      "title": "Apache Fineract — request Jira access + scout one ticket (long game)",
+      "project": "Apache Fineract",
+      "repo": "apache/fineract",
+      "issue_url": "https://issues.apache.org/jira/secure/Dashboard.jspa?selectPageId=12335824",
+      "type": "learning",
+      "size": "M",
+      "skill_tags": [
+        "java",
+        "spring",
+        "banking",
+        "jira"
+      ],
+      "status": "scouted",
+      "priority": "P3",
+      "sprint": "S2",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Create an Apache Jira account (allow 1–2 days); open the FINERACT dashboard; shortlist a docs/test ticket with maintainer context; note Java 25 + FINERACT-xxxx in notes.",
+      "notes": "Best mission fit (core banking, Java/Spring) but GitHub issues = 0; Java 25, Postgres/Gradle, huge domain. Do not code before a Jira ticket is confirmed.",
+      "evidence": "Verified 22 Dec 2026: 0 open GitHub issues; CONTRIBUTING points to Jira; repo active 22 Dec; 1.16.1 (29 Oct 2026).",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-019",
+      "title": "Argo Workflows #18170 — artifact GC label key (K8s/Go lane)",
+      "project": "Argo Workflows",
+      "repo": "argoproj/argo-workflows",
+      "issue_url": "https://github.com/argoproj/argo-workflows/issues/18170",
+      "type": "bug",
+      "size": "S",
+      "skill_tags": [
+        "kubernetes",
+        "go",
+        "testing"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Read the 1 comment; comment to claim; add a failing unit test; fix the label key; run the Go tests.",
+      "notes": "CLAIMED: 2 linked open PRs (#18180, #18172) — do not take. Join oss-027 (Argo #13610) instead. | Previous note: K8s lane candidate: 15 GFI; Apache-2.0; Go + React UI; fresh (created 21 Dec 2026). S3 artifact context helps the follow-up #14792.",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, good first issue, created/updated 21 Dec 2026; 15 open GFI.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-020",
+      "title": "Apache Airflow #76325 — KubernetesJobOperator get_logs bug (Python/K8s lane)",
+      "project": "Apache Airflow",
+      "repo": "apache/airflow",
+      "issue_url": "https://github.com/apache/airflow/issues/76325",
+      "type": "bug",
+      "size": "M",
+      "skill_tags": [
+        "python",
+        "kubernetes",
+        "testing"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Comment to claim; read the provider:cncf-kubernetes thread; reproduce get_logs=True failure; add a test; run provider tests (Breeze env).",
+      "notes": "CLAIMED: linked PR #76328. See oss-029 for open Airflow options. | Previous note: Python + K8s lane: 94 GFI; heavy Breeze dev env; Apache-2.0 + ASF CLA (verify). Docs alternative: #79263 (S).",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, kind:bug + good first issue + provider:cncf-kubernetes; updated 18 Dec 2026.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-021",
+      "title": "Moto #10700 — ECS list_task_definitions pagination/sort (Python/AWS lane)",
+      "project": "Moto",
+      "repo": "getmoto/moto",
+      "issue_url": "https://github.com/getmoto/moto/issues/10700",
+      "type": "bug",
+      "size": "S",
+      "skill_tags": [
+        "python",
+        "aws",
+        "testing"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Comment first to confirm a maintainer wants a PR; add a failing pytest; fix pagination/sort; run targeted tests.",
+      "notes": "CLAIMED: linked PR #10702. See oss-026 (#10710 clean). | Previous note: Python/AWS lane: 0 open GFI (labels exist) — unlabeled, self-directed. Also #10713 (SSM filter, S) and #10723 (S3 multipart, M).",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, unlabeled; updated 11 Dec 2026; 43 open issues; repo active 21 Dec.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-022",
+      "title": "Spring Modulith #1048 — Maven-site docs integration (Spring/events lane)",
+      "project": "Spring Modulith",
+      "repo": "spring-projects/spring-modulith",
+      "issue_url": "https://github.com/spring-projects/spring-modulith/issues/1048",
+      "type": "docs",
+      "size": "S",
+      "skill_tags": [
+        "java",
+        "spring",
+        "events",
+        "docs"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Comment your plan on #1048 (maintainer said he would happily accept a contribution); implement Maven-site integration for generated docs; run docs build.",
+      "notes": "CLAIMED 25 Dec: open PR #1641 already references issue #1048 — do NOT take. | CLEAN 22 Dec: open, unassigned, 2 comments, no linked PR, maintainer welcomes a contribution. Spring + event externalisation; small repo; only 1 open contributions-welcome item.",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, 0 linked PRs, no claim comment; maven-site docs integration; updated 26 Oct 2026.",
+      "created": "2026-12-22",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "oss-023",
+      "title": "OpenTelemetry Java #14395 — Spring Cloud Gateway route info (OTel stretch)",
+      "project": "OpenTelemetry Java Instrumentation",
+      "repo": "open-telemetry/opentelemetry-java-instrumentation",
+      "issue_url": "https://github.com/open-telemetry/opentelemetry-java-instrumentation/issues/14395",
+      "type": "feature",
+      "size": "M",
+      "skill_tags": [
+        "java",
+        "spring",
+        "observability"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Stretch only after the grow lane: install Java 25; read CONTRIBUTING; read the 3 comments; comment a plan for Spring Cloud Gateway route info.",
+      "notes": "CLAIMED in comments by 2 people. 4 contribution-welcome unclaimed via -linked:pr; #14628 has PR #19117, #10104 a contributor plans PR — watch. | Previous note: 10 contribution welcome, 0 open GFI; Java 25 + Gradle; bytecode/muzzle complexity. Apache-2.0; CNCF CLA (verify). Exact Spring + observability fit.",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, enhancement + contribution welcome; updated 16 Nov 2026; 10 open contribution welcome.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-024",
+      "title": "Keycloak #34763 — Multivalued toggle confusing in User Profile config",
+      "project": "Keycloak",
+      "repo": "keycloak/keycloak",
+      "issue_url": "https://github.com/keycloak/keycloak/issues/34763",
+      "type": "feature",
+      "size": "S",
+      "skill_tags": [
+        "java",
+        "security",
+        "ui"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "If security lane: comment to claim; inspect the admin UI toggle copy; fix; run targeted tests; --signoff.",
+      "notes": "CLAIMED: linked PR #51110. All 3 unassigned Keycloak GFI have linked PRs — watch. | Previous note: 6 open GFI (3 unassigned); Apache-2.0 + DCO; large Quarkus repo. #36116 (locale, M) and #41640 (NPE, M) are alternatives.",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, good first issue + kind:enhancement + area/admin/ui; updated 23 Jul 2026.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-025",
+      "title": "Kyverno #19382 — Chainsaw cleanup/delete timeouts (K8s policy, YAML-first)",
+      "project": "Kyverno",
+      "repo": "kyverno/kyverno",
+      "issue_url": "https://github.com/kyverno/kyverno/issues/19382",
+      "type": "test",
+      "size": "S",
+      "skill_tags": [
+        "kubernetes",
+        "yaml",
+        "testing"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Comment to claim; set chainsaw cleanup/delete timeouts across conformance suites; run the targeted Chainsaw tests.",
+      "notes": "CLAIMED in comments by 2 people (21 Dec) — do not take. | Previous note: K8s policy lane, YAML-first; 11 GFI, 3 fresh unassigned (created 21 Dec 2026); Apache-2.0; Go repo but no Go needed for this one.",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, good first issue + kind/e2e-tests + flaky-test; created 21 Dec 2026.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-026",
+      "title": "Moto #10710 — SQS FIFO deduplication bug (clean first issue)",
+      "project": "Moto",
+      "repo": "getmoto/moto",
+      "issue_url": "https://github.com/getmoto/moto/issues/10710",
+      "type": "bug",
+      "size": "M",
+      "skill_tags": [
+        "python",
+        "aws",
+        "sqs",
+        "testing"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Comment first to confirm a maintainer wants a PR; add a failing pytest for FIFO deduplication; fix; run the targeted SQS tests.",
+      "notes": "CLAIMED 25 Dec: open PR #10497 addresses both bugs in issue #10710 — do NOT take. | CLEAN 22 Dec: open, unassigned, 0 comments, no linked PR, created 11 Dec 2026; unlabelled — comment first. Default clean new-repo lead; light pytest setup; Apache-2.0.",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, no linked PR, 0 comments; created 11 Dec 2026; repo active 21 Dec; no GFI label.",
+      "created": "2026-12-22",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "oss-027",
+      "title": "Argo Workflows #13610 — join a test-refactor slice (K8s/Go lane)",
+      "project": "Argo Workflows",
+      "repo": "argoproj/argo-workflows",
+      "issue_url": "https://github.com/argoproj/argo-workflows/issues/13610",
+      "type": "test",
+      "size": "M",
+      "skill_tags": [
+        "kubernetes",
+        "go",
+        "testing"
+      ],
+      "status": "scouted",
+      "priority": "P2",
+      "sprint": "S2",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Read the checklist + latest comments; pick one UNCLAIMED file slice; comment to claim; one-file-per-PR; run the Go tests.",
+      "notes": "Multi-slice issue: maintainers actively merge one-file PRs; many slices taken (34 comments) — verify what is free. #18170/#14792/#15068 are claimed (linked PRs). NOTE 25 Dec: several slices already have open PRs (#18240, #17770, #18126, #18217, #18271). Check what is free before claiming.",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, no linked PR; multi-slice refactor issue; 15 GFI raw; updated 22 Dec 2026.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-028",
+      "title": "Checkstyle — scan `approved` for a clean warm-up (not #21417)",
+      "project": "Checkstyle",
+      "repo": "checkstyle/checkstyle",
+      "issue_url": "",
+      "type": "learning",
+      "size": "S",
+      "skill_tags": [
+        "java",
+        "static-analysis"
+      ],
+      "status": "scouted",
+      "priority": "P2",
+      "sprint": "S1",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Open the `approved` label query (open, no assignee, -linked:pr), sort by created; pick one with no claim comment; comment to claim; don't use #21417.",
+      "notes": "Warm lane: 3 merged Checkstyle PRs. 191 `approved` unclaimed/no-linked issues exist, but fresh ones checked (#23573/#23532/#23529/#23334) were comment-claimed. #21417 is a mega-issue with merged PR + file claims.",
+      "evidence": "Verified 22 Dec 2026: search total 191 approved, no assignee, no linked PR; #21417 linked merged PR #22160; fresh approved issues checked were claimed in comments.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-029",
+      "title": "Apache Airflow #21900 / #46293 — propose a K8s-executor fix (Python/K8s)",
+      "project": "Apache Airflow",
+      "repo": "apache/airflow",
+      "issue_url": "https://github.com/apache/airflow/issues/21900",
+      "type": "bug",
+      "size": "M",
+      "skill_tags": [
+        "python",
+        "kubernetes",
+        "testing"
+      ],
+      "status": "scouted",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Read both threads; write a short design proposal in #21900 or #46293; comment; only start coding after a maintainer agrees. Expect Breeze heavy env.",
+      "notes": "OPEN with no clear claim as of 22 Dec; maintainer potiuk asks for a proposal/PR. #21599/#16793 claimed. Airflow has 21 unclaimed GFI after -linked:pr; heavy dev env.",
+      "evidence": "Verified 22 Dec 2026: OPEN, unassigned, no linked PR, no clear claim in thread for #21900 and #46293; updated 20 Nov / 18 Nov 2026.",
+      "created": "2026-12-22",
+      "updated": "2026-12-22"
+    },
+    {
+      "id": "oss-030",
+      "title": "Review STACK-MATCH.md — choose ClickStack (default) or Ghost (Knex fallback)",
+      "project": "Portfolio",
+      "repo": "",
+      "issue_url": "",
+      "type": "learning",
+      "size": "S",
+      "skill_tags": [
+        "typescript",
+        "react",
+        "sql",
+        "observability"
+      ],
+      "status": "done",
+      "priority": "P0",
+      "sprint": "S0",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "See oss-031 — local fix prepared; post claim comment, fork/push, open PR.",
+      "notes": "Default = ClickStack (logs-first; TS/React/Node/ClickHouse SQL/Docker/CI/cloud; 2 free issues). Ghost = Knex exact + AWS S3; licence-grant clause. Avoid Trigger.dev (vouch gate) and Activepieces (paused PRs).",
+      "evidence": "Decision: ClickStack chosen (STACK-MATCH.md; 25 Dec). #4027 claimed-free; #4016 reporter-claimed and skipped.",
+      "created": "2026-12-25",
+      "updated": "2026-12-25",
+      "completed": "2026-12-25"
+    },
+    {
+      "id": "oss-031",
+      "title": "ClickStack #4027 — row fails when an alias reads two JSON paths",
+      "project": "ClickStack",
+      "repo": "ClickHouse/ClickStack",
+      "issue_url": "https://github.com/ClickHouse/ClickStack/issues/4027",
+      "type": "bug",
+      "size": "M",
+      "skill_tags": [
+        "typescript",
+        "react",
+        "sql",
+        "clickhouse",
+        "observability"
+      ],
+      "status": "pr_open",
+      "priority": "P1",
+      "sprint": "S1",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Wait for maintainer /vouch and human review on PR #4028; reply to review comments and push follow-up commits (no force-push). No bot action needed. Keep one open PR.",
+      "notes": "SUBMITTED 25 Dec: claim comment posted; fork pushed; PR #4028 open. BOTS CLEAN 20:56 IST: check-pr, claude-review, deep-review, alert, Cursor Bugbot all pass; mergeable; labels external + needs-vouch; Vercel previews need team auth (non-UI, ignore). Awaiting maintainer /vouch (1–2 days); no code changes requested.",
+      "evidence": "PR https://github.com/ClickHouse/ClickStack/pull/4028 · claim https://github.com/ClickHouse/ClickStack/issues/4027#issuecomment-8069758849 · bots: claude-review + deep-review + check-pr + Cursor Bugbot pass; mergeable; needs-vouch.",
+      "created": "2026-12-25",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "oss-032",
+      "title": "ClickStack #4016 — CSV export silently drops rows after 4,000",
+      "project": "ClickStack",
+      "repo": "ClickHouse/ClickStack",
+      "issue_url": "https://github.com/ClickHouse/ClickStack/issues/4016",
+      "type": "bug",
+      "size": "M",
+      "skill_tags": [
+        "typescript",
+        "react",
+        "sql",
+        "csv-export",
+        "observability"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Reproduce on play.hyperdx.io with a 5,000-row SQL table; comment a 2-line plan; ask for Accepting PR/go-ahead; then trace the CSV export in the chart explorer and add a test.",
+      "notes": "SKIP: the issue reporter ends the body with \"I'd like to work on this\" — treat as claimed. Do not take. | CLEAN 25 Dec: OPEN, unassigned, 0 comments, no linked PR, created 22 Dec; label external. Same ClickStack gates as #4027 (comment first; needs-vouch; one open P",
+      "evidence": "Verified 25 Dec 2026: OPEN, assignedActors [], linkedPullRequests [], 0 comments; created 22 Dec 2026; label external.",
+      "created": "2026-12-25",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "oss-033",
+      "title": "Ghost #33737 — make llms.txt 20-page limit configurable (Knex-exact fallback)",
+      "project": "Ghost",
+      "repo": "TryGhost/Ghost",
+      "issue_url": "https://github.com/TryGhost/Ghost/issues/33737",
+      "type": "feature",
+      "size": "M",
+      "skill_tags": [
+        "node",
+        "knex",
+        "typescript",
+        "config"
+      ],
+      "status": "backlog",
+      "priority": "P3",
+      "sprint": "",
+      "owner": "you",
+      "blocked": false,
+      "next_action": "Comment a plan on #33737 (PAGES_LIMIT=20 in ghost/core/frontend/services/llms/service.js); add config + exclusion support + tests; check the licence-grant clause first.",
+      "notes": "CLAIMED 25 Dec: open PR #33815 (\"Improved page coverage in llms.txt exports\") addresses #33737 — do NOT take. | Knex-exact fallback: Knex + React admin + Node/Express + TS + Docker + Actions + AWS S3; MIT. Ghost CONTRIBUTING has a broad licence-grant clause (employer permission representatio",
+      "evidence": "Verified 25 Dec 2026: OPEN, unassigned, 0 comments, no linked PR; label needs:triage; created 4 Dec 2026; repo commit 25 Dec.",
+      "created": "2026-12-25",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "oss-034",
+      "title": "Kaneo #2423 — collapsible long task descriptions (React/TS)",
+      "project": "Kaneo",
+      "repo": "usekaneo/kaneo",
+      "issue_url": "https://github.com/usekaneo/kaneo/issues/2423",
+      "type": "feature",
+      "size": "M",
+      "skill_tags": [
+        "typescript",
+        "react",
+        "ui",
+        "testing"
+      ],
+      "status": "pr_open",
+      "priority": "P1",
+      "sprint": "S1",
+      "owner": "agent",
+      "blocked": false,
+      "next_action": "PR #2479 open, all 48 checks pass, mergeable; wait for maintainer review. Reply to review comments. Do not add the AGENTS.md honeypot file.",
+      "notes": "PR #2479 (open, mergeable): commits f2dbdbe + 70ed4a9 (author/committer Avanish only; no AI trailers). 14/14 task-description tests + i18n check pass; 48/48 checks pass as of 22:05 IST 25 Dec. Qodo findings fixed: 21 locale translations + focus-inside-link expands. kaneo-mellon flagged the PR description (0.99; issue #2423 was already flagged 17 Dec); label mellon: review remains. AGENTS.md \"i-didnt-check-my-work.md\" is a honeypot (PR #1812) — NOT added.",
+      "evidence": "https://github.com/usekaneo/kaneo/pull/2479 · claim https://github.com/usekaneo/kaneo/issues/2423#issuecomment-8070234400 · verified 25 Dec 21:14 IST: OPEN, unassigned, no PR text hit; label ready-for-contribution.",
+      "created": "2026-12-25",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "oss-035",
+      "title": "Jetty #16257 — ContainerLifeCycle.addManaged rollback (Servlet/J2EE)",
+      "project": "Eclipse Jetty",
+      "repo": "jetty/jetty.project",
+      "issue_url": "https://github.com/jetty/jetty.project/issues/16257",
+      "type": "bug",
+      "size": "M",
+      "skill_tags": [
+        "java",
+        "jetty",
+        "servlet",
+        "concurrency",
+        "testing"
+      ],
+      "status": "in_progress",
+      "priority": "P1",
+      "sprint": "S1",
+      "owner": "agent",
+      "blocked": false,
+      "next_action": "impl-jetty: implement maintainer-authored contract + ContainerLifeCycleTest cases; lead reviews; user signs ECA; push fork + PR.",
+      "notes": "Maintainer-authored spec (sbordet). Claim comment posted 21:14 IST. ECA signature required before PR (Eclipse Contributor Agreement). Agent running local clone.",
+      "evidence": "Verified 25 Dec 21:14 IST: OPEN, unassigned, 0 comments, no linked/open PR mentions; label Bug; claim https://github.com/jetty/jetty.project/issues/16257#issuecomment-8070234886.",
+      "created": "2026-12-25",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "oss-036",
+      "title": "OpenMetadata #41687 — DQ test Dimension stale on Edit (Java+React)",
+      "project": "OpenMetadata",
+      "repo": "open-metadata/OpenMetadata",
+      "issue_url": "https://github.com/open-metadata/OpenMetadata/issues/41687",
+      "type": "bug",
+      "size": "M",
+      "skill_tags": [
+        "java",
+        "react",
+        "typescript",
+        "ui",
+        "data-quality"
+      ],
+      "status": "in_progress",
+      "priority": "P1",
+      "sprint": "S1",
+      "owner": "agent",
+      "blocked": false,
+      "next_action": "impl-openmetadata: trace Edit form state, add regression test + fix; lead awaits Shipping-project triage from claim comment before PR.",
+      "notes": "Claim comment posted 21:14 IST asking maintainer to triage/move to Shipping project (CONTRIBUTING gate). UI bug; Java 21 + React 18. Agent running.",
+      "evidence": "Verified 25 Dec 21:14 IST: OPEN, unassigned, 0 comments, no linked/open PR mentions; label bug; claim https://github.com/open-metadata/OpenMetadata/issues/41687#issuecomment-8070235328.",
+      "created": "2026-12-25",
+      "updated": "2026-12-25"
+    },
+    {
+      "id": "oss-037",
+      "title": "Terraform AWS #52039 — redshift manage_master_password Read (Go/AWS)",
+      "project": "Terraform AWS Provider",
+      "repo": "hashicorp/terraform-provider-aws",
+      "issue_url": "https://github.com/hashicorp/terraform-provider-aws/issues/52039",
+      "type": "bug",
+      "size": "M",
+      "skill_tags": [
+        "go",
+        "aws",
+        "terraform",
+        "redshift",
+        "testing"
+      ],
+      "status": "in_progress",
+      "priority": "P2",
+      "sprint": "S1",
+      "owner": "agent",
+      "blocked": false,
+      "next_action": "impl-tfaws: install Go in workspace, set manage_master_password in Read from MasterPasswordSecretArn + test; lead reviews, push fork, open PR.",
+      "notes": "Fresh issue created 25 Dec 14:03 UTC; 0 comments; claim comment posted 21:14 IST. Go toolchain installed locally for agent; acceptance tests may need AWS. Agent running.",
+      "evidence": "Verified 25 Dec 21:14 IST: OPEN, unassigned, 0 comments, no linked/open PR mentions; claim https://github.com/hashicorp/terraform-provider-aws/issues/52039#issuecomment-8070235791.",
+      "created": "2026-12-25",
+      "updated": "2026-12-25"
+    }
+  ]
+};
+/*__BOARD_DATA_END__*/
+
+const LS_KEY = 'oss-scrum-board-v1';
+const REPO_BLOB = 'https://github.com/Avanish-Gupta-CSE/psu-prep-brain/blob/main/';
+const TYPE_LABEL = {docs:'Docs', test:'Test', bug:'Bug', feature:'Feature', review:'Review', learning:'Learning'};
+const DOC_LINKS = [
+  ['README', 'OpenSource/README.md'],
+  ['Project shortlist', 'OpenSource/PROJECT-SHORTLIST.md'],
+  ['Contribution OS', 'OpenSource/CONTRIBUTION-OS.md'],
+  ['Sprint 1 plan', 'OpenSource/SPRINT-01.md'],
+  ['Stack-match pick (25 Dec)', 'OpenSource/STACK-MATCH.md'],
+  ['Availability check', 'OpenSource/research/AVAILABILITY-CHECK.md'],
+  ['board.json', 'OpenSource/board.json']
+];
+const WIP_LIMIT = {in_progress:1, pr_open:1};
+
+const BOARD = DEFAULT_BOARD;
+const cols = BOARD.columns || [];
+const colIds = cols.map(c => c.id);
+let cards = [];
+let filter = {sprint: 'current', q: ''};
+let editingId = null;
+let dragId = null;
+let toastTimer = null;
+
+/* ---------- helpers ---------- */
+function esc(v){
+  return String(v == null ? '' : v).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+}
+function attr(v){ return esc(v).replace(/\n/g,' '); }
+function norm(v){ return String(v == null ? '' : v).toLowerCase(); }
+function todayISO(){
+  const d = new Date();
+  const m = String(d.getMonth()+1).padStart(2,'0');
+  const day = String(d.getDate()).padStart(2,'0');
+  return `${d.getFullYear()}-${m}-${day}`;
+}
+function fmtShort(iso){
+  if(!iso) return '—';
+  const p = iso.split('-').map(Number);
+  if(p.length !== 3) return iso;
+  const d = new Date(p[0], p[1]-1, p[2]);
+  return d.toLocaleDateString('en-IN', {day:'numeric', month:'short'});
+}
+function fmtLong(iso){
+  if(!iso) return '—';
+  const p = iso.split('-').map(Number);
+  if(p.length !== 3) return iso;
+  return new Date(p[0], p[1]-1, p[2]).toLocaleDateString('en-IN', {weekday:'short', day:'numeric', month:'short', year:'numeric'});
+}
+function dayDiff(a, b){
+  const pa = a.split('-').map(Number), pb = b.split('-').map(Number);
+  return Math.round((new Date(pb[0],pb[1]-1,pb[2]) - new Date(pa[0],pa[1]-1,pa[2])) / 86400000);
+}
+function sprintById(id){ return (BOARD.sprints || []).find(s => s.id === id) || null; }
+function activeSprint(){
+  const t = todayISO();
+  return (BOARD.sprints || []).find(s => s.start <= t && t <= s.end) || null;
+}
+function sprintLabel(id){
+  if(!id) return 'Backlog';
+  const s = sprintById(id);
+  return s ? s.id : id;
+}
+function toast(msg){
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove('show'), 2300);
+}
+function saveState(){
+  try{
+    localStorage.setItem(LS_KEY, JSON.stringify({version:1, updatedAt:new Date().toISOString(), cards}));
+    const el = document.getElementById('saveState');
+    el.textContent = 'saved locally · ' + new Date().toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit'});
+  }catch(e){ /* storage unavailable (private mode) — board still works in memory */ }
+}
+
+/* ---------- load / merge saved state ---------- */
+function defaultCards(){ return JSON.parse(JSON.stringify(BOARD.cards || [])); }
+function loadState(){
+  let saved = null;
+  try{ saved = JSON.parse(localStorage.getItem(LS_KEY) || 'null'); }catch(e){ saved = null; }
+  const base = defaultCards();
+  if(!saved || !Array.isArray(saved.cards)){ cards = base; return; }
+  const map = new Map(base.map(c => [c.id, c]));
+  saved.cards.forEach(c => { if(c && c.id) map.set(c.id, c); });
+  cards = Array.from(map.values());
+}
+function subscribeToBoard(){
+  // if board.json is regenerated while this page is open, refresh default cards only
+  // when the user hasn't made local changes. (No polling — this is a static page.)
+}
+
+/* ---------- rendering ---------- */
+function buildSprintFilter(){
+  const sel = document.getElementById('sprintFilter');
+  const active = activeSprint();
+  const opts = [];
+  opts.push(`<option value="current">Current sprint${active ? ' (' + esc(active.id) + ')' : ''}</option>`);
+  opts.push('<option value="all">All sprints</option>');
+  (BOARD.sprints || []).forEach(s => {
+    const short = s.name.replace(/^Sprint\s+\d+\s*[—–-]\s*/, '');
+    opts.push(`<option value="${esc(s.id)}">${esc(s.id)} — ${esc(short)}</option>`);
+  });
+  opts.push('<option value="backlog">Backlog (no sprint)</option>');
+  sel.innerHTML = opts.join('');
+  sel.value = filter.sprint;
+}
+function cardMatches(c, q){
+  if(!q) return true;
+  const hay = [c.id, c.title, c.project, c.repo, c.type, c.size, c.priority, c.sprint, c.next_action, c.notes, c.evidence, (c.skill_tags||[]).join(' ')].join(' ').toLowerCase();
+  return hay.includes(q);
+}
+function getVisibleCards(){
+  const active = activeSprint();
+  const q = norm(filter.q).trim();
+  return cards.filter(c => {
+    let sp = true;
+    if(filter.sprint === 'current') sp = active ? c.sprint === active.id : true;
+    else if(filter.sprint === 'all') sp = true;
+    else if(filter.sprint === 'backlog') sp = !c.sprint;
+    else sp = c.sprint === filter.sprint;
+    return sp && cardMatches(c, q);
+  });
+}
+function sortCards(list){
+  const pRank = {P0:0, P1:1, P2:2, P3:3};
+  return list.slice().sort((a,b) => {
+    const pa = pRank[a.priority] ?? 9, pb = pRank[b.priority] ?? 9;
+    if(pa !== pb) return pa - pb;
+    return (a.id || '').localeCompare(b.id || '');
+  });
+}
+function cardHTML(c){
+  const issue = c.issue_url ? `<a href="${attr(c.issue_url)}" target="_blank" rel="noopener noreferrer">${esc(c.title)}</a>` : esc(c.title);
+  const type = c.type || 'docs';
+  const skills = (c.skill_tags || []).map(s => `<span class="skill">${esc(s)}</span>`).join('');
+  const ev = c.evidence ? `<span class="ev" title="${attr(c.evidence)}">✓ verified</span>` : '';
+  return `<article class="card${c.blocked ? ' blocked' : ''}${c.status === 'done' ? ' is-done' : ''}" draggable="true" data-id="${attr(c.id)}" data-status="${attr(c.status)}">
+    <div class="card-top">
+      <span class="cid">${esc(c.id)}</span>
+      <span class="pill ${esc(norm(c.priority || 'P2'))}">${esc(c.priority || 'P2')}</span>
+      <span class="pill size">${esc(c.size || 'S')}</span>
+      ${c.blocked ? '<span class="pill blocked">blocked</span>' : ''}
+    </div>
+    <h3>${issue}</h3>
+    <div class="tags">
+      ${c.project ? `<span class="tag project" title="${attr(c.project)}">${esc(c.project)}</span>` : ''}
+      <span class="tag t-${esc(type)}">${esc(TYPE_LABEL[type] || type)}</span>
+    </div>
+    ${c.next_action ? `<p class="next"><span>Next</span>${esc(c.next_action)}</p>` : ''}
+    ${skills ? `<div class="skills">${skills}</div>` : ''}
+    <div class="card-foot">
+      <span class="sprint-tag">${esc(sprintLabel(c.sprint))}</span>
+      ${ev}
+      <div class="acts">
+        <button type="button" data-act="prev" title="Move one column left" aria-label="Move ${attr(c.id)} left">◀</button>
+        <button type="button" data-act="next" title="Move one column right" aria-label="Move ${attr(c.id)} right">▶</button>
+        <button type="button" data-act="block" title="Toggle blocked flag" aria-label="Toggle blocked">⛔</button>
+        <button type="button" data-act="edit" title="Edit card" aria-label="Edit ${attr(c.id)}">✎</button>
+      </div>
+    </div>
+  </article>`;
+}
+function renderBoard(){
+  const board = document.getElementById('board');
+  const visible = getVisibleCards();
+  board.innerHTML = cols.map(col => {
+    const list = sortCards(visible.filter(c => c.status === col.id));
+    const limit = WIP_LIMIT[col.id];
+    return `<section class="col" data-status="${attr(col.id)}" aria-label="${attr(col.name)} column">
+      <div class="col-head">
+        <span class="name">${esc(col.name)}</span>
+        <span class="cnt${limit && list.length > limit ? ' over' : ''}">${list.length}${limit ? ' / ' + limit : ''}</span>
+      </div>
+      <div class="col-hint">${esc(col.hint || '')}</div>
+      <div class="col-body">
+        ${list.length ? list.map(cardHTML).join('') : `<div class="empty">No cards${filter.sprint === 'current' && activeSprint() ? ' in this sprint' : ''} — <button type="button" data-act="add" data-status="${attr(col.id)}">+ add one</button></div>`}
+      </div>
+    </section>`;
+  }).join('');
+  if(!visible.length && filter.q){
+    board.insertAdjacentHTML('beforeend', `<p style="grid-column:1/-1;color:var(--muted);font-size:12px;padding:8px 2px">No cards match “${esc(filter.q)}”. <button class="btn" type="button" onclick="clearSearch()">Clear search</button></p>`);
+  }
+  renderStats();
+}
+function renderStats(){
+  const active = activeSprint();
+  const all = cards;
+  document.getElementById('kpiWip').textContent = all.filter(c => c.status === 'in_progress' || c.status === 'pr_open').length;
+  document.getElementById('kpiReady').textContent = all.filter(c => c.status === 'ready').length;
+  document.getElementById('kpiPr').textContent = all.filter(c => c.status === 'pr_open').length;
+  document.getElementById('kpiDone').textContent = all.filter(c => c.status === 'done').length;
+
+  const badge = document.getElementById('sprintBadge');
+  const title = document.getElementById('sprintTitle');
+  const goal = document.getElementById('sprintGoal');
+  const dates = document.getElementById('sprintDates');
+  const days = document.getElementById('sprintDays');
+  const counts = document.getElementById('sprintCounts');
+  const bar = document.getElementById('sprintBar');
+
+  if(active){
+    const sCards = all.filter(c => c.sprint === active.id);
+    const done = sCards.filter(c => c.status === 'done').length;
+    const pct = sCards.length ? Math.round(done / sCards.length * 100) : 0;
+    badge.textContent = `● ${active.id} active · ${active.name}`;
+    badge.className = 'badge live';
+    title.textContent = active.name;
+    goal.textContent = active.goal || '';
+    dates.textContent = `${fmtLong(active.start)} → ${fmtLong(active.end)}`;
+    const left = dayDiff(todayISO(), active.end);
+    days.textContent = left < 0 ? 'sprint ended' : left === 0 ? 'ends today' : `${left} day${left === 1 ? '' : 's'} left`;
+    counts.textContent = `${done} / ${sCards.length} done · ${pct}%`;
+    bar.style.width = pct + '%';
+  }else{
+    badge.textContent = 'Between sprints';
+    badge.className = 'badge';
+    title.textContent = 'Between sprints — pick from Ready';
+    goal.textContent = 'No sprint is active on your system date. Use the filter to view any sprint, or plan the next one.';
+    dates.textContent = '—';
+    days.textContent = '—';
+    counts.textContent = '—';
+    bar.style.width = '0%';
+  }
+  document.getElementById('todayBadge').textContent = fmtLong(todayISO());
+}
+function renderAll(){
+  buildSprintFilter();
+  renderBoard();
+  renderStats();
+  document.getElementById('todayBadge').textContent = fmtLong(todayISO());
+  const links = document.getElementById('docLinks');
+  if(links && !links.dataset.built){
+    links.innerHTML = DOC_LINKS.map(([label, path]) => `<a href="${REPO_BLOB + path}" target="_blank" rel="noopener">${esc(label)}</a>`).join('')
+      + `<a href="https://github.com/Avanish-Gupta-CSE/psu-prep-brain" target="_blank" rel="noopener">repo</a>`;
+    links.dataset.built = '1';
+  }
+}
+function clearSearch(){
+  document.getElementById('search').value = '';
+  filter.q = '';
+  renderBoard();
+}
+
+/* ---------- card mutations ---------- */
+function moveCard(id, target){
+  const c = cards.find(x => x.id === id);
+  if(!c) return;
+  const idx = colIds.indexOf(c.status);
+  let next = target;
+  if(typeof target === 'number'){
+    const ni = Math.max(0, Math.min(colIds.length - 1, idx + target));
+    next = colIds[ni];
+  }
+  if(!next || next === c.status) return;
+  c.status = next;
+  c.updated = todayISO();
+  if(next === 'done'){ c.completed = c.completed || todayISO(); c.blocked = false; }
+  if(next === 'in_progress' || next === 'pr_open'){ c.started = c.started || todayISO(); }
+  saveState();
+  renderBoard();
+}
+function toggleBlocked(id){
+  const c = cards.find(x => x.id === id);
+  if(!c) return;
+  c.blocked = !c.blocked;
+  c.updated = todayISO();
+  saveState();
+  renderBoard();
+  toast(c.blocked ? 'Flagged blocked — note why in the card' : 'Blocked flag cleared');
+}
+
+/* ---------- dialog ---------- */
+function fillSelect(sel, options, value){
+  sel.innerHTML = options.map(o => `<option value="${attr(o.value)}">${esc(o.label)}</option>`).join('');
+  sel.value = value;
+}
+function openDialog(card, defaultStatus){
+  editingId = card ? card.id : null;
+  const dlg = document.getElementById('cardDialog');
+  document.getElementById('dlgTitle').textContent = card ? `Edit ${card.id}` : 'New card';
+  document.getElementById('dlgDelete').style.display = card ? '' : 'none';
+  const c = card || {};
+  document.getElementById('f-title').value = c.title || '';
+  document.getElementById('f-project').value = c.project || '';
+  document.getElementById('f-repo').value = c.repo || '';
+  document.getElementById('f-issue').value = c.issue_url || '';
+  document.getElementById('f-type').value = c.type || 'docs';
+  document.getElementById('f-size').value = c.size || 'S';
+  document.getElementById('f-priority').value = c.priority || 'P2';
+  document.getElementById('f-owner').value = c.owner || 'you';
+  document.getElementById('f-skills').value = (c.skill_tags || []).join(', ');
+  document.getElementById('f-next').value = c.next_action || '';
+  document.getElementById('f-notes').value = c.notes || '';
+  document.getElementById('f-evidence').value = c.evidence || '';
+  document.getElementById('f-blocked').checked = !!c.blocked;
+
+  const sprintOptions = [{value:'', label:'Backlog (no sprint)'}].concat((BOARD.sprints || []).map(s => ({value:s.id, label:`${s.id} — ${s.name}`})));
+  fillSelect(document.getElementById('f-sprint'), sprintOptions, c.sprint || '');
+  const statusOptions = cols.map(col => ({value:col.id, label:col.name}));
+  fillSelect(document.getElementById('f-status'), statusOptions, defaultStatus || c.status || 'backlog');
+  dlg.showModal();
+}
+function closeDialog(){ document.getElementById('cardDialog').close(); editingId = null; }
+function nextId(){
+  let max = 0;
+  cards.forEach(c => { const m = /^oss-(\d+)$/i.exec(c.id || ''); if(m) max = Math.max(max, Number(m[1])); });
+  return 'oss-' + String(max + 1).padStart(3, '0');
+}
+function saveCardFromForm(ev){
+  ev.preventDefault();
+  const title = document.getElementById('f-title').value.trim();
+  if(!title){ toast('Title is required'); return; }
+  const now = todayISO();
+  let c;
+  if(editingId){
+    c = cards.find(x => x.id === editingId);
+    if(!c){ toast('Card not found'); return; }
+  }else{
+    c = {id: nextId(), created: now};
+    cards.push(c);
+  }
+  c.title = title;
+  c.project = document.getElementById('f-project').value.trim();
+  c.repo = document.getElementById('f-repo').value.trim();
+  let issue = document.getElementById('f-issue').value.trim();
+  if(issue && !/^https?:\/\//i.test(issue)) issue = 'https://' + issue;
+  c.issue_url = issue;
+  c.type = document.getElementById('f-type').value;
+  c.size = document.getElementById('f-size').value;
+  c.priority = document.getElementById('f-priority').value;
+  c.sprint = document.getElementById('f-sprint').value || '';
+  c.status = document.getElementById('f-status').value;
+  c.owner = document.getElementById('f-owner').value;
+  c.skill_tags = document.getElementById('f-skills').value.split(',').map(s => s.trim()).filter(Boolean);
+  c.next_action = document.getElementById('f-next').value.trim();
+  c.notes = document.getElementById('f-notes').value.trim();
+  c.evidence = document.getElementById('f-evidence').value.trim();
+  c.blocked = document.getElementById('f-blocked').checked;
+  c.updated = now;
+  if(c.status === 'done'){ c.completed = c.completed || now; c.blocked = false; }
+  saveState();
+  closeDialog();
+  renderAll();
+  toast(`${c.id} saved`);
+}
+function deleteEditing(){
+  if(!editingId) return;
+  const c = cards.find(x => x.id === editingId);
+  if(!c) return;
+  if(!confirm(`Delete ${c.id} — “${c.title}”?\n\nThis only affects your local board.`)) return;
+  cards = cards.filter(x => x.id !== editingId);
+  saveState();
+  closeDialog();
+  renderAll();
+  toast('Card deleted');
+}
+
+/* ---------- export / import / reset ---------- */
+function exportBoard(){
+  const payload = {
+    board: 'oss-scrum-board', version: 1,
+    exportedAt: new Date().toISOString(),
+    meta: Object.assign({}, BOARD.meta, {exportedAt: new Date().toISOString(), exportedBy: 'docs/opensource/index.html'}),
+    sprints: BOARD.sprints, columns: BOARD.columns,
+    cards
+  };
+  const blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'oss-board-' + todayISO() + '.json';
+  a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 3000);
+  toast('Exported ' + cards.length + ' cards — save as OpenSource/board.json');
+}
+function importBoard(ev){
+  const f = ev.target.files && ev.target.files[0];
+  if(!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    try{
+      const parsed = JSON.parse(r.result);
+      const incoming = Array.isArray(parsed) ? parsed : parsed.cards;
+      if(!Array.isArray(incoming)) throw new Error('no cards array found');
+      const valid = incoming.filter(c => c && c.id && c.title && colIds.includes(c.status));
+      if(!valid.length) throw new Error('no valid cards (need id, title, valid status)');
+      const before = cards.length;
+      const map = new Map(cards.map(c => [c.id, c]));
+      valid.forEach(c => map.set(c.id, c));
+      cards = Array.from(map.values());
+      saveState();
+      renderAll();
+      alert(`Import OK\nCards in file: ${valid.length}\nCards before: ${before}\nCards now: ${cards.length}\n\nImport merges by id — existing cards not in the file are kept.`);
+    }catch(e){
+      alert('Import failed: ' + e.message + '\n\nPick a file produced by the Export JSON button or a board.json.');
+    }
+  };
+  r.readAsText(f);
+  ev.target.value = '';
+}
+function resetBoard(){
+  if(!confirm('Reset this browser’s board to the cards in board.json?\n\nLocal status changes and custom cards will be lost. Export first if you want a backup.')) return;
+  localStorage.removeItem(LS_KEY);
+  cards = defaultCards();
+  renderAll();
+  toast('Reset to board.json defaults');
+}
+
+/* ---------- events ---------- */
+document.getElementById('board').addEventListener('click', ev => {
+  const btn = ev.target.closest('button[data-act]');
+  if(!btn) return;
+  const cardEl = btn.closest('.card');
+  const id = cardEl ? cardEl.dataset.id : null;
+  const act = btn.dataset.act;
+  if(act === 'prev' && id) moveCard(id, -1);
+  else if(act === 'next' && id) moveCard(id, 1);
+  else if(act === 'block' && id) toggleBlocked(id);
+  else if(act === 'edit' && id){ const c = cards.find(x => x.id === id); if(c) openDialog(c); }
+  else if(act === 'add') openDialog(null, btn.dataset.status || 'backlog');
+});
+document.getElementById('board').addEventListener('dragstart', ev => {
+  const cardEl = ev.target.closest('.card');
+  if(!cardEl) return;
+  dragId = cardEl.dataset.id;
+  if(ev.dataTransfer){ ev.dataTransfer.setData('text/plain', dragId); ev.dataTransfer.effectAllowed = 'move'; }
+  cardEl.classList.add('dragging');
+});
+document.getElementById('board').addEventListener('dragend', ev => {
+  const cardEl = ev.target.closest('.card');
+  if(cardEl) cardEl.classList.remove('dragging');
+  document.querySelectorAll('.col.drag-over').forEach(c => c.classList.remove('drag-over'));
+  dragId = null;
+});
+document.getElementById('board').addEventListener('dragover', ev => {
+  const col = ev.target.closest('.col');
+  if(!col) return;
+  ev.preventDefault();
+  if(ev.dataTransfer) ev.dataTransfer.dropEffect = 'move';
+  document.querySelectorAll('.col.drag-over').forEach(c => { if(c !== col) c.classList.remove('drag-over'); });
+  col.classList.add('drag-over');
+});
+document.getElementById('board').addEventListener('dragleave', ev => {
+  const col = ev.target.closest('.col');
+  if(col && !col.contains(ev.relatedTarget)) col.classList.remove('drag-over');
+});
+document.getElementById('board').addEventListener('drop', ev => {
+  const col = ev.target.closest('.col');
+  if(!col) return;
+  ev.preventDefault();
+  col.classList.remove('drag-over');
+  const id = dragId || (ev.dataTransfer && ev.dataTransfer.getData('text/plain'));
+  if(id) moveCard(id, col.dataset.status);
+});
+
+document.getElementById('sprintFilter').addEventListener('change', ev => { filter.sprint = ev.target.value; renderBoard(); });
+document.getElementById('search').addEventListener('input', ev => { filter.q = ev.target.value; renderBoard(); });
+document.getElementById('addBtn').addEventListener('click', () => {
+  const active = activeSprint();
+  openDialog(null, 'backlog');
+  if(active) document.getElementById('f-sprint').value = active.id;
+});
+document.getElementById('exportBtn').addEventListener('click', exportBoard);
+document.getElementById('importBtn').addEventListener('click', () => document.getElementById('importFile').click());
+document.getElementById('importFile').addEventListener('change', importBoard);
+document.getElementById('resetBtn').addEventListener('click', resetBoard);
+
+document.getElementById('cardForm').addEventListener('submit', saveCardFromForm);
+document.getElementById('dlgClose').addEventListener('click', closeDialog);
+document.getElementById('dlgCancel').addEventListener('click', closeDialog);
+document.getElementById('dlgDelete').addEventListener('click', deleteEditing);
+document.getElementById('cardDialog').addEventListener('click', ev => { if(ev.target === ev.currentTarget) closeDialog(); });
+
+/* ---------- boot ---------- */
+loadState();
+// If no active sprint, default the filter to "all" so the board isn't empty between sprints.
+if(!activeSprint() && filter.sprint === 'current'){ filter.sprint = 'all'; }
+renderAll();
+</script>
+</body>
+</html>
